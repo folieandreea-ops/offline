@@ -109,6 +109,31 @@
             box-shadow: 0 15px 25px rgba(255, 42, 133, 0.4);
         }
 
+        /* Grupul de butoane din Hero și butonul dedicat NYE */
+        .hero-cta-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+        .cta-btn-nye {
+            background: linear-gradient(135deg, #ff2a85 0%, #ff75bc 100%);
+            color: #ffffff;
+            padding: 16px 34px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 700;
+            box-shadow: 0 12px 24px rgba(255, 42, 133, 0.4);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .cta-btn-nye:hover {
+            opacity: 0.95;
+            transform: translateY(-2px);
+            box-shadow: 0 16px 30px rgba(255, 42, 133, 0.55);
+        }
+
         /* Secțiunile detaliate (Grilă comună) */
         .details-section {
             display: flex;
@@ -326,6 +351,10 @@
                 padding: 12px 24px;
                 font-size: 0.95rem;
             }
+            .cta-btn-nye {
+                padding: 14px 28px;
+                font-size: 0.98rem;
+            }
             .details-section, .text-section {
                 padding: 90px 20px;
             }
@@ -398,8 +427,12 @@
         <p class="hero-subtitle" id="heroSubtitle">
             Două ore departe de ecrane. Oameni noi, conversații sincere și loc pentru o conexiune care începe în viața reală.
         </p>
-        <!-- Butonul de înscriere care duce spre pagina nou creată inscriere.html -->
-        <a href="inscriere.html" class="cta-btn" id="ctaButton">Înscrie-te acum</a>
+        <div class="hero-cta-stack">
+            <!-- Butonul de înscriere care duce spre pagina nou creată inscriere.html -->
+            <a href="inscriere.html" class="cta-btn" id="ctaButton">Înscrie-te acum</a>
+            <!-- Butonul de înscriere NYE chiar sub înscrierea normală -->
+            <a href="nye.html" class="cta-btn-nye" id="ctaNyeButton">Înscriere NYE</a>
+        </div>
     </div>
 
     <!-- Secțiunea Cine suntem -->
@@ -519,6 +552,7 @@
                 heroTitle: "Mai puțin scroll.<br>Mai mult <span class='spark'>spark.</span>",
                 heroSubtitle: "Două ore departe de ecrane. Oameni noi, conversații sincere și loc pentru o conexiune care începe în viața reală.",
                 ctaBtn: "Înscrie-te acum",
+                ctaNyeBtn: "Înscriere NYE",
                 aboutTitle: 'Cine <span class="spark">suntem</span>',
                 aboutText: "Andreea și Ana! Noi am refuzat să mai acceptam că socializarea modernă trebuie să se rezume la ecranul telefonului. Suntem echipa care creează un refugiu cald, sigur și primitor pentru oricine caută oameni reali, discuții sincere și atmosferă fără mască.",
                 sectionTitle: 'Povestea <span class="spark">Offline</span>',
@@ -552,6 +586,7 @@
                 heroTitle: "Less scroll.<br>More <span class='spark'>spark.</span>",
                 heroSubtitle: "Two hours away from screens. New people, honest conversations, and room for a connection that starts in real life.",
                 ctaBtn: "Register now",
+                ctaNyeBtn: "NYE Registration",
                 aboutTitle: 'Who <span class="spark">we are</span>',
                 aboutText: "Andreea and Ana! We refused to accept that modern socialization has to come down to a phone screen. We are the team creating a warm, safe, and welcoming sanctuary for anyone looking for real people, sincere discussions, and an unmasked atmosphere.",
                 sectionTitle: 'Offline <span class="spark">Story</span>',
@@ -590,6 +625,7 @@
             document.getElementById('heroTitle').innerHTML = t.heroTitle;
             document.getElementById('heroSubtitle').innerHTML = t.heroSubtitle;
             document.getElementById('ctaButton').innerHTML = t.ctaBtn;
+            document.getElementById('ctaNyeButton').innerHTML = t.ctaNyeBtn;
             document.getElementById('aboutTitle').innerHTML = t.aboutTitle;
             document.getElementById('aboutText').innerHTML = t.aboutText;
             document.getElementById('sectionTitle').innerHTML = t.sectionTitle;
