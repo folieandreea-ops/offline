@@ -6,7 +6,6 @@
     var menu = document.getElementById('navMenu');
     var langBtn = document.getElementById('langToggle');
     var root = document.documentElement;
-    var STORAGE_KEY = 'offline-lang';
 
     // Revelion: se ascunde automat după data din data-until
     nav.querySelectorAll('[data-until]').forEach(function (el) {
@@ -43,37 +42,18 @@
         if (mq.matches) setOpen(false);
     });
 
-    // Limba
+    // Limba (js/i18n.js)
     var labels = {
         ro: { open: 'Deschide meniul', close: 'Închide meniul', nav: 'Meniu principal' },
         en: { open: 'Open menu', close: 'Close menu', nav: 'Main menu' }
     };
-    function lang() { return root.getAttribute('lang') === 'en' ? 'en' : 'ro'; }
-    function label(key) { return labels[lang()][key]; }
-
+    function label(key) { return labels[window.I18N.lang][key]; }
     function applyNavLang() {
-        var l = lang();
-        document.querySelectorAll('[data-ro][data-en]').forEach(function (el) {
-            el.textContent = el.getAttribute('data-' + l);
-        });
-        langBtn.textContent = l === 'ro' ? 'EN' : 'RO';
+        langBtn.textContent = window.I18N.lang === 'ro' ? 'EN' : 'RO';
         menu.setAttribute('aria-label', label('nav'));
         toggle.setAttribute('aria-label', label(nav.classList.contains('is-open') ? 'close' : 'open'));
     }
-
-    function switchLang() {
-        if (typeof window.switchLanguage === 'function') {
-            window.switchLanguage();
-        } else {
-            root.setAttribute('lang', lang() === 'ro' ? 'en' : 'ro');
-        }
-        applyNavLang();
-        try { localStorage.setItem(STORAGE_KEY, lang()); } catch (e) {}
-    }
-    langBtn.addEventListener('click', switchLang);
-
-    var saved = null;
-    try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-    if (saved === 'en' && lang() === 'ro') switchLang();
-    else applyNavLang();
+    langBtn.addEventListener('click', function () { window.I18N.toggle(); });
+    window.I18N.onChange(applyNavLang);
+    applyNavLang();
 })();

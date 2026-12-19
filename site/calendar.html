@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calendar Evenimente | Offline</title>
+    <title data-en="Event Calendar | Offline">Calendar Evenimente | Offline</title>
     <style>
         body {
             background-color: #000000;
@@ -92,6 +92,7 @@
     </style>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap">
     <link rel="stylesheet" href="css/nav.css">
+    <script src="js/i18n.js"></script>
     <script src="js/nav.js" defer></script>
 </head>
 <body>
@@ -114,49 +115,14 @@
     </header>
 
     <div class="calendar-container">
-        <h1 id="calTitle">Calendar <span class="spark">Evenimente</span></h1>
-        <p id="calText">Următoarele întâlniri Offline și datele disponibile vor fi afișate aici în curând. Pregătește-te pentru o experiență fără ecrane!</p>
-        <a href="index.html" class="back-btn" id="backBtn">Înapoi la pagina principală</a>
+        <h1 id="calTitle" data-en="Event <span class=&quot;spark&quot;>Calendar</span>">Calendar <span class="spark">Evenimente</span></h1>
+        <p id="calText" data-en="Upcoming Offline meetups and available dates will be displayed here soon. Get ready for a screen-free experience!">Următoarele întâlniri Offline și datele disponibile vor fi afișate aici în curând. Pregătește-te pentru o experiență fără ecrane!</p>
+        <a href="index.html" class="back-btn" id="backBtn" data-en="Back to home page">Înapoi la pagina principală</a>
     </div>
 
     <div class="footer-section">
-        <a href="index.html" id="footerBack">Offline © 2026</a>
+        <a href="index.html" id="footerBack" data-en="Offline © 2026">Offline © 2026</a>
     </div>
 
-    <script>
-        let currentLang = 'ro';
-
-        const texts = {
-            ro: {
-                langBtn: "EN",
-                navHome: "Acasă",
-                calTitle: 'Calendar <span class="spark">Evenimente</span>',
-                calText: "Următoarele întâlniri Offline și datele disponibile vor fi afișate aici în curând. Pregătește-te pentru o experiență fără ecrane!",
-                backBtn: "Înapoi la pagina principală",
-                footerBack: "Offline © 2026"
-            },
-            en: {
-                langBtn: "RO",
-                navHome: "Home",
-                calTitle: 'Event <span class="spark">Calendar</span>',
-                calText: "Upcoming Offline meetups and available dates will be displayed here soon. Get ready for a screen-free experience!",
-                backBtn: "Back to home page",
-                footerBack: "Offline © 2026"
-            }
-        };
-
-        function switchLanguage() {
-            currentLang = currentLang === 'ro' ? 'en' : 'ro';
-            const t = texts[currentLang];
-
-            document.getElementById('langToggle').innerHTML = t.langBtn;
-            document.getElementById('calTitle').innerHTML = t.calTitle;
-            document.getElementById('calText').innerHTML = t.calText;
-            document.getElementById('backBtn').innerHTML = t.backBtn;
-            document.getElementById('footerBack').innerHTML = t.footerBack;
-
-            document.getElementById('html-root').setAttribute('lang', currentLang);
-        }
-    </script>
-</body>
+    </body>
 </html>

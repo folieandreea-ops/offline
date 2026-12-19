@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Offline | Conectare reală în București</title>
+    <title data-en="Offline | Real connection in Bucharest">Offline | Conectare reală în București</title>
     <style>
         html {
             scroll-behavior: smooth;
@@ -355,6 +355,7 @@
     </style>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap">
     <link rel="stylesheet" href="css/nav.css">
+    <script src="js/i18n.js"></script>
     <script src="js/nav.js" defer></script>
 </head>
 <body>
@@ -378,17 +379,17 @@
 
     <!-- Prima secțiune (Hero) -->
     <div class="hero-section">
-        <h1 class="hero-text" id="heroTitle">
+        <h1 class="hero-text" id="heroTitle" data-en="Less scroll.<br>More <span class='spark'>spark.</span>">
             Mai puțin scroll.<br>Mai mult <span class="spark">spark.</span>
         </h1>
-        <p class="hero-subtitle" id="heroSubtitle">
+        <p class="hero-subtitle" id="heroSubtitle" data-en="Two hours away from screens. New people, honest conversations, and room for a connection that starts in real life.">
             Două ore departe de ecrane. Oameni noi, conversații sincere și loc pentru o conexiune care începe în viața reală.
         </p>
         <div class="hero-cta-stack">
             <!-- Butonul de înscriere: formularul de aplicare -->
-            <a href="aplica.html" class="cta-btn" id="ctaButton">Înscrie-te acum</a>
+            <a href="aplica.html" class="cta-btn" id="ctaButton" data-en="Register now">Înscrie-te acum</a>
             <!-- Butonul de înscriere NYE chiar sub înscrierea normală -->
-            <a href="nye.html" class="cta-btn-nye" id="ctaNyeButton">Înscriere NYE</a>
+            <a href="nye.html" class="cta-btn-nye" id="ctaNyeButton" data-en="NYE Registration">Înscriere NYE</a>
         </div>
     </div>
 
@@ -396,8 +397,8 @@
     <div id="cine-suntem" class="text-section">
         <div class="details-grid" style="align-items: center;">
             <div class="text-content-inner">
-                <h2 id="aboutTitle">Cine <span class="spark">suntem</span></h2>
-                <p id="aboutText">Andreea și Ana! Noi am refuzat să mai acceptam că socializarea modernă trebuie să se rezume la ecranul telefonului. Suntem echipa care creează un refugiu cald, sigur și primitor pentru oricine caută oameni reali, discuții sincere și atmosferă fără mască.</p>
+                <h2 id="aboutTitle" data-en="Who <span class=&quot;spark&quot;>we are</span>">Cine <span class="spark">suntem</span></h2>
+                <p id="aboutText" data-en="Andreea and Ana! We refused to accept that modern socialization has to come down to a phone screen. We are the team creating a warm, safe, and welcoming sanctuary for anyone looking for real people, sincere discussions, and an unmasked atmosphere.">Andreea și Ana! Noi am refuzat să mai acceptam că socializarea modernă trebuie să se rezume la ecranul telefonului. Suntem echipa care creează un refugiu cald, sigur și primitor pentru oricine caută oameni reali, discuții sincere și atmosferă fără mască.</p>
             </div>
             <div class="details-image-container">
                 <img src="date.jpeg" alt="Andreea și Ana">
@@ -411,21 +412,21 @@
             
             <!-- Stânga: Textul explicativ -->
             <div class="details-content">
-                <h2 id="sectionTitle">Povestea <span class="spark">Offline</span></h2>
+                <h2 id="sectionTitle" data-en="Offline <span class=&quot;spark&quot;>Story</span>">Povestea <span class="spark">Offline</span></h2>
                 
                 <div class="reason-box">
-                    <strong id="reason1Title">Oboseala de aplicații (Swipe Fatigue)</strong>
-                    <p id="reason1Text">Din frustrarea generată de conversațiile sterile online, care rareori devin întâlniri reale.</p>
+                    <strong id="reason1Title" data-en="Swipe Fatigue">Oboseala de aplicații (Swipe Fatigue)</strong>
+                    <p id="reason1Text" data-en="Born from the frustration of sterile online chats that rarely turn into real-life meetups.">Din frustrarea generată de conversațiile sterile online, care rareori devin întâlniri reale.</p>
                 </div>
 
                 <div class="reason-box">
-                    <strong id="reason2Title">Lipsa spațiilor de conectare autentică</strong>
-                    <p id="reason2Text">În afara cluburilor aglomerate sau a barurilor gălăgioase, e greu să găsești un loc unde să poți purta o conversație reală cu un străin fără să fie ciudat sau stânjenitor.</p>
+                    <strong id="reason2Title" data-en="Lack of Authentic Spaces">Lipsa spațiilor de conectare autentică</strong>
+                    <p id="reason2Text" data-en="Outside of crowded clubs or loud bars, it's hard to find a place where you can have a real conversation with a stranger without it feeling awkward.">În afara cluburilor aglomerate sau a barurilor gălăgioase, e greu să găsești un loc unde să poți purta o conversație reală cu un străin fără să fie ciudat sau stânjenitor.</p>
                 </div>
 
                 <div class="reason-box">
-                    <strong id="reason3Title">Nevoia de prezență</strong>
-                    <p id="reason3Text">Din dorința de a trăi momente pe care nu le postezi pentru validare, ci le simți — fără notificări, fără filtre și fără algoritmi.</p>
+                    <strong id="reason3Title" data-en="The Need for Presence">Nevoia de prezență</strong>
+                    <p id="reason3Text" data-en="Driven by the desire to live moments you feel rather than post for validation — no notifications, no filters, and no algorithms.">Din dorința de a trăi momente pe care nu le postezi pentru validare, ci le simți — fără notificări, fără filtre și fără algoritmi.</p>
                 </div>
             </div>
 
@@ -440,10 +441,10 @@
     <!-- Secțiunea Misiunea Offline și video.mp4 -->
     <div id="misiunea" class="text-section">
         <div class="text-content-inner">
-            <h2 id="missionTitle">Misiunea <span class="spark">Offline</span></h2>
-            <p id="missionText1">Misiunea noastră este deconectarea pentru reconectare (Disconnect to reconnect).</p>
-            <p id="missionText2">Să creăm un spațiu în care oricine vine singur să se simtă integrat și binevenit încă din primele minute.</p>
-            <p id="missionText3">Să construim o comunitate, nu doar un eveniment: Să demonstrăm că oamenii din București încă își doresc prietenii noi, râsete sincere și chimie reală, iar tot ce le lipsea era contextul potrivit.</p>
+            <h2 id="missionTitle" data-en="Offline <span class=&quot;spark&quot;>Mission</span>">Misiunea <span class="spark">Offline</span></h2>
+            <p id="missionText1" data-en="Our mission is disconnecting to reconnect.">Misiunea noastră este deconectarea pentru reconectare (Disconnect to reconnect).</p>
+            <p id="missionText2" data-en="To create a space where anyone coming alone feels integrated and welcome from the very first minutes.">Să creăm un spațiu în care oricine vine singur să se simtă integrat și binevenit încă din primele minute.</p>
+            <p id="missionText3" data-en="To build a community, not just an event: To prove that people in Bucharest still want new friendships, sincere laughter, and real chemistry, and all they were missing was the right context.">Să construim o comunitate, nu doar un eveniment: Să demonstrăm că oamenii din București încă își doresc prietenii noi, râsete sincere și chimie reală, iar tot ce le lipsea era contextul potrivit.</p>
         </div>
 
         <!-- Video cu buton de play custom -->
@@ -461,18 +462,18 @@
     <!-- Secțiunea Calendar Evenimente Headliner -->
     <div class="text-section" style="text-align: center;">
         <div class="text-content-inner" style="max-width: 800px; margin: 0 auto;">
-            <h2 id="calendarHeadTitle" style="text-align: center;">Calendar <span class="spark">Evenimente</span></h2>
-            <p id="calendarHeadText" style="text-align: center; margin-bottom: 30px;">Vezi când este următoarea noastră întâlnire în București și rezervă-ți locul pentru următoarea experiență Offline.</p>
-            <a href="calendar.html" class="cta-btn" id="calendarHeadBtn">Vezi calendarul</a>
+            <h2 id="calendarHeadTitle" data-en="Event <span class=&quot;spark&quot;>Calendar</span>" style="text-align: center;">Calendar <span class="spark">Evenimente</span></h2>
+            <p id="calendarHeadText" data-en="Check when our next meetup in Bucharest is taking place and secure your spot for the next Offline experience." style="text-align: center; margin-bottom: 30px;">Vezi când este următoarea noastră întâlnire în București și rezervă-ți locul pentru următoarea experiență Offline.</p>
+            <a href="calendar.html" class="cta-btn" id="calendarHeadBtn" data-en="View calendar">Vezi calendarul</a>
         </div>
     </div>
 
     <!-- Secțiunea Galerie Foto Headliner -->
     <div class="text-section" style="text-align: center;">
         <div class="text-content-inner" style="max-width: 800px; margin: 0 auto;">
-            <h2 id="galleryHeadTitle" style="text-align: center;">Galerie <span class="spark">Foto</span></h2>
-            <p id="galleryHeadText" style="text-align: center; margin-bottom: 30px;">Zâmbete, conexiuni reale și momente surprinse la întâlnirile noastre. Aruncă o privire în universul Offline.</p>
-            <a href="galerie.html" class="cta-btn" id="galleryHeadBtn">Vezi galeria foto</a>
+            <h2 id="galleryHeadTitle" data-en="Photo <span class=&quot;spark&quot;>Gallery</span>" style="text-align: center;">Galerie <span class="spark">Foto</span></h2>
+            <p id="galleryHeadText" data-en="Smiles, real connections, and moments captured at our meetups. Take a peek into the Offline universe." style="text-align: center; margin-bottom: 30px;">Zâmbete, conexiuni reale și momente surprinse la întâlnirile noastre. Aruncă o privire în universul Offline.</p>
+            <a href="galerie.html" class="cta-btn" id="galleryHeadBtn" data-en="View photo gallery">Vezi galeria foto</a>
         </div>
     </div>
 
@@ -489,116 +490,11 @@
                 <svg viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.37 14.5 5 15.5 5H18V0h-3.808C10.5 0 9 1.5 9 4.615V8z"/></svg>
             </a>
         </div>
-        <a href="terms.html" class="terms-link" id="termsText">Termeni și Condiții</a>
+        <a href="terms.html" class="terms-link" id="termsText" data-en="Terms and Conditions">Termeni și Condiții</a>
     </div>
 
     <!-- Script complet pentru comutarea limbilor și redarea video -->
     <script>
-        let currentLang = 'ro';
-
-        const texts = {
-            ro: {
-                langBtn: "EN",
-                navAbout: "Cine suntem",
-                navWhy: "Povestea Offline",
-                navMission: "Misiunea Offline",
-                navCalendar: "Calendar",
-                navFaq: "FAQ",
-                navGallery: "Galerie Foto",
-                navFeedback: "Feedback",
-                heroTitle: "Mai puțin scroll.<br>Mai mult <span class='spark'>spark.</span>",
-                heroSubtitle: "Două ore departe de ecrane. Oameni noi, conversații sincere și loc pentru o conexiune care începe în viața reală.",
-                ctaBtn: "Înscrie-te acum",
-                ctaNyeBtn: "Înscriere NYE",
-                aboutTitle: 'Cine <span class="spark">suntem</span>',
-                aboutText: "Andreea și Ana! Noi am refuzat să mai acceptam că socializarea modernă trebuie să se rezume la ecranul telefonului. Suntem echipa care creează un refugiu cald, sigur și primitor pentru oricine caută oameni reali, discuții sincere și atmosferă fără mască.",
-                sectionTitle: 'Povestea <span class="spark">Offline</span>',
-                r1Title: "Oboseala de aplicații (Swipe Fatigue)",
-                r1Text: "Din frustrarea generată de conversațiile sterile online, care rareori devin întâlniri reale.",
-                r2Title: "Lipsa spațiilor de conectare autentică",
-                r2Text: "În afara cluburilor aglomerate sau a barurilor gălăgioase, e greu să găsești un loc unde să poți purta o conversație reală cu un străin fără să fie ciudat sau stânjenitor.",
-                r3Title: "Nevoia de prezență",
-                r3Text: "Din dorința de a trăi momente pe care nu le postezi pentru validare, ci le simți — fără notificări, fără filtre și fără algoritmi.",
-                missionTitle: 'Misiunea <span class="spark">Offline</span>',
-                missionText1: "Misiunea noastră este deconectarea pentru reconectare (Disconnect to reconnect).",
-                missionText2: "Să creăm un spațiu în care oricine vine singur să se simtă integrat și binevenit încă din primele minute.",
-                missionText3: "Să construim o comunitate, nu doar un eveniment: Să demonstrăm că oamenii din București încă își doresc prietenii noi, râsete sincere și chimie reală, iar tot ce le lipsea era contextul potrivit.",
-                calendarHeadTitle: 'Calendar <span class="spark">Evenimente</span>',
-                calendarHeadText: "Vezi când este următoarea noastră întâlnire în București și rezervă-ți locul pentru următoarea experiență Offline.",
-                calendarHeadBtn: "Vezi calendarul",
-                galleryHeadTitle: 'Galerie <span class="spark">Foto</span>',
-                galleryHeadText: "Zâmbete, conexiuni reale și momente surprinse la întâlnirile noastre. Aruncă o privire în universul Offline.",
-                galleryHeadBtn: "Vezi galeria foto",
-                terms: "Termeni și Condiții"
-            },
-            en: {
-                langBtn: "RO",
-                navAbout: "Who we are",
-                navWhy: "Offline Story",
-                navMission: "Offline Mission",
-                navCalendar: "Calendar",
-                navFaq: "FAQ",
-                navGallery: "Photo Gallery",
-                navFeedback: "Feedback",
-                heroTitle: "Less scroll.<br>More <span class='spark'>spark.</span>",
-                heroSubtitle: "Two hours away from screens. New people, honest conversations, and room for a connection that starts in real life.",
-                ctaBtn: "Register now",
-                ctaNyeBtn: "NYE Registration",
-                aboutTitle: 'Who <span class="spark">we are</span>',
-                aboutText: "Andreea and Ana! We refused to accept that modern socialization has to come down to a phone screen. We are the team creating a warm, safe, and welcoming sanctuary for anyone looking for real people, sincere discussions, and an unmasked atmosphere.",
-                sectionTitle: 'Offline <span class="spark">Story</span>',
-                r1Title: "Swipe Fatigue",
-                r1Text: "Born from the frustration of sterile online chats that rarely turn into real-life meetups.",
-                r2Title: "Lack of Authentic Spaces",
-                r2Text: "Outside of crowded clubs or loud bars, it's hard to find a place where you can have a real conversation with a stranger without it feeling awkward.",
-                r3Title: "The Need for Presence",
-                r3Text: "Driven by the desire to live moments you feel rather than post for validation — no notifications, no filters, and no algorithms.",
-                missionTitle: 'Offline <span class="spark">Mission</span>',
-                missionText1: "Our mission is disconnecting to reconnect.",
-                missionText2: "To create a space where anyone coming alone feels integrated and welcome from the very first minutes.",
-                missionText3: "To build a community, not just an event: To prove that people in Bucharest still want new friendships, sincere laughter, and real chemistry, and all they were missing was the right context.",
-                calendarHeadTitle: 'Event <span class="spark">Calendar</span>',
-                calendarHeadText: "Check when our next meetup in Bucharest is taking place and secure your spot for the next Offline experience.",
-                calendarHeadBtn: "View calendar",
-                galleryHeadTitle: 'Photo <span class="spark">Gallery</span>',
-                galleryHeadText: "Smiles, real connections, and moments captured at our meetups. Take a peek into the Offline universe.",
-                galleryHeadBtn: "View photo gallery",
-                terms: "Terms and Conditions"
-            }
-        };
-
-        function switchLanguage() {
-            currentLang = currentLang === 'ro' ? 'en' : 'ro';
-            const t = texts[currentLang];
-
-            document.getElementById('langToggle').innerHTML = t.langBtn;
-            document.getElementById('heroTitle').innerHTML = t.heroTitle;
-            document.getElementById('heroSubtitle').innerHTML = t.heroSubtitle;
-            document.getElementById('ctaButton').innerHTML = t.ctaBtn;
-            document.getElementById('ctaNyeButton').innerHTML = t.ctaNyeBtn;
-            document.getElementById('aboutTitle').innerHTML = t.aboutTitle;
-            document.getElementById('aboutText').innerHTML = t.aboutText;
-            document.getElementById('sectionTitle').innerHTML = t.sectionTitle;
-            document.getElementById('reason1Title').innerHTML = t.r1Title;
-            document.getElementById('reason1Text').innerHTML = t.r1Text;
-            document.getElementById('reason2Title').innerHTML = t.r2Title;
-            document.getElementById('reason2Text').innerHTML = t.r2Text;
-            document.getElementById('reason3Title').innerHTML = t.r3Title;
-            document.getElementById('reason3Text').innerHTML = t.r3Text;
-            document.getElementById('missionTitle').innerHTML = t.missionTitle;
-            document.getElementById('missionText1').innerHTML = t.missionText1;
-            document.getElementById('missionText2').innerHTML = t.missionText2;
-            document.getElementById('missionText3').innerHTML = t.missionText3;
-            document.getElementById('calendarHeadTitle').innerHTML = t.calendarHeadTitle;
-            document.getElementById('calendarHeadText').innerHTML = t.calendarHeadText;
-            document.getElementById('calendarHeadBtn').innerHTML = t.calendarHeadBtn;
-            document.getElementById('galleryHeadTitle').innerHTML = t.galleryHeadTitle;
-            document.getElementById('galleryHeadText').innerHTML = t.galleryHeadText;
-            document.getElementById('galleryHeadBtn').innerHTML = t.galleryHeadBtn;
-            document.getElementById('termsText').innerHTML = t.terms;
-
-            document.getElementById('html-root').setAttribute('lang', currentLang);
-        }
 
         function toggleVideoPlay() {
             const video = document.getElementById('customVideo');
