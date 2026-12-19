@@ -17,7 +17,11 @@ export async function currentUser(req: Request): Promise<User | null> {
   return error ? null : data.user;
 }
 
-export async function isAdmin(userId: string): Promise<boolean> {
-  const { data } = await admin.from("admins").select("user_id").eq("user_id", userId).maybeSingle();
-  return !!data;
+// Same rule as SQL is_admin(): listed user id, or confirmed email on the allowlist.
+export async function isAdmin(user: User): Promise<boolean> {
+  const { data: byId } = await admin.from("admins").select("user_id").eq("user_id", user.id).maybeSingle();
+  if (byId) return true;
+  if (!user.email || !user.email_confirmed_at) return false;
+  const { data: byEmail } = await admin.from("admin_emails").select("email").eq("email", user.email.toLowerCase()).maybeSingle();
+  return !!byEmail;
 }

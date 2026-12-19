@@ -10,7 +10,7 @@ Deno.serve(async (req) => {
   if (early) return early;
 
   const user = await currentUser(req);
-  if (!user || !(await isAdmin(user.id))) return json(req, { error: "forbidden" }, 403);
+  if (!user || !(await isAdmin(user))) return json(req, { error: "forbidden" }, 403);
 
   const b = await req.json().catch(() => ({}));
   const decision = b.decision === "approve" ? "approved" : b.decision === "reject" ? "rejected" : null;
