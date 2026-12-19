@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ro" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revelion | Offline</title>
+    <meta name="robots" content="noindex">
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+        }
+        .nye-container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+            text-align: center;
+        }
+        .nye-container h1 {
+            font-size: 2.4rem;
+            margin: 0 0 24px;
+        }
+        .nye-container h1 span { color: #ff2a85; }
+        .form-frame {
+            width: 100%;
+            height: 80vh;
+            min-height: 640px;
+            border: none;
+            border-radius: 16px;
+            background: #ffffff;
+        }
+        .footer-section {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-section a { color: #a0a0a0; text-decoration: none; font-size: 0.85rem; }
+        .footer-section a:hover { color: #ffffff; }
+        @media (max-width: 768px) {
+            .nye-container { padding-top: 88px; }
+            .nye-container h1 { font-size: 1.9rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap">
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <script src="js/config.js"></script>
+    <script src="js/nav.js" defer></script>
+</head>
+<body>
+
+    <!-- Meniul comun (css/nav.css, js/nav.js) -->
+    <header class="site-nav" id="siteNav">
+        <a href="index.html" class="site-nav__logo" aria-label="Offline">Offline<span>.</span></a>
+        <button type="button" class="site-nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Deschide meniul"><span></span><span></span><span></span></button>
+        <nav class="site-nav__menu" id="navMenu" aria-label="Meniu principal">
+            <a href="index.html" data-ro="Acasă" data-en="Home">Acasă</a>
+            <a href="index.html#cine-suntem" data-ro="Despre noi" data-en="About us">Despre noi</a>
+            <a href="calendar.html" data-ro="Calendar" data-en="Calendar">Calendar</a>
+            <a href="galerie.html" data-ro="Galerie" data-en="Gallery">Galerie</a>
+            <a href="faq.html" data-ro="FAQ" data-en="FAQ">FAQ</a>
+            <a href="feedback.html" data-ro="Feedback" data-en="Feedback">Feedback</a>
+            <a href="nye.html" class="site-nav__nye" data-until="2027-01-01T00:00:00+02:00" data-ro="Revelion" data-en="New Year's Eve">Revelion</a>
+            <button type="button" class="site-nav__lang" id="langToggle">EN</button>
+            <a href="aplica.html" class="site-nav__cta" data-ro="Înscrie-te" data-en="Sign up">Înscrie-te</a>
+        </nav>
+    </header>
+
+    <main class="nye-container">
+        <h1 data-ro="Înscriere Revelion" data-en="New Year's Eve sign-up">Înscriere Revelion</h1>
+        <p class="lead">Revelion Offline la Până Mâine Bar, 31 decembrie.</p>
+
+        <form id="f" class="card apply-card" novalidate style="text-align:left">
+            <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+            <fieldset><legend class="req">Ce tip de acces dorești?</legend>
+                <div class="chips col" id="types"><p class="small">Se încarcă…</p></div></fieldset>
+
+            <fieldset id="qtyBox" hidden><label class="lbl" for="qty">Câte bilete?</label>
+                <select id="qty" style="width:auto"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+                <p class="small" id="total"></p></fieldset>
+
+            <details class="card" style="margin:0 0 22px;background:#0b0b0b">
+                <summary style="cursor:pointer;font-weight:600">Ce conține meniul bufetului</summary>
+                <p style="color:#ccc;font-size:15px;margin:10px 0 0">Sarmale, friptură de porc și friptură de pui, ciupercuțe pane, chiftele / șnițel (pui sau porc), ruladă de pui cu prune uscate / curcan în bacon cu porc și curmale, ruladă de spanac cu cremă de brânză și ciuperci, bărcuțe de ardei cu cremă de brânză / salată de vinete, telemea, cașcaval, roșii, măsline și cârnăciori sticks. Desert: Verden beste și ruladă de ciocolată.</p>
+            </details>
+
+            <fieldset><label class="lbl req" for="full_name">Nume și prenume</label><input id="full_name" type="text" autocomplete="name"></fieldset>
+            <div class="two">
+                <fieldset><label class="lbl req" for="email">Email</label><input id="email" type="email" autocomplete="email"></fieldset>
+                <fieldset><label class="lbl req" for="phone">Telefon (WhatsApp)</label><input id="phone" type="tel" autocomplete="tel" placeholder="07xx xxx xxx"></fieldset>
+            </div>
+            <fieldset><label class="lbl" for="note">Observații (alergii, preferințe de meniu, cu cine vii)</label><textarea id="note"></textarea></fieldset>
+
+            <label class="ck"><input type="checkbox" id="refund">Înțeleg că după 27 decembrie nu se mai fac rambursări, dar locul se poate transfera altei persoane anunțând organizatorii.</label>
+            <label class="ck"><input type="checkbox" id="privacy"><span>Am citit <a href="confidentialitate.html" target="_blank">Politica de confidențialitate</a> și <a href="terms.html" target="_blank">Termenii</a>.</span></label>
+
+            <div id="captcha" style="margin:8px 0 0"></div>
+            <div id="out" role="status" aria-live="polite"></div>
+            <div class="nav-btns"><button class="btn" id="send" type="submit">Continuă</button></div>
+        </form>
+
+        <div id="done" hidden class="card apply-card">
+            <h2 style="margin:0 0 8px" id="doneTitle">Ești pe listă!</h2>
+            <p class="lead" style="margin:0 auto;max-width:440px" id="doneText"></p>
+        </div>
+    </main>
+
+    <div class="footer-section">
+        <a href="terms.html" data-ro="Termeni și Condiții" data-en="Terms and Conditions">Termeni și Condiții</a>
+    </div>
+
+
+<script>
+{
+  const cfg = window.OFFLINE, $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const lei = (b) => (b / 100).toLocaleString("ro-RO") + " lei";
+  const f = $("f"), out = $("out"), send = $("send");
+  const show = (html) => { out.innerHTML = `<div class="msg err">${html}</div>`; };
+  const captchaOn = cfg.hcaptchaSiteKey.indexOf("REPLACE") !== 0;
+  let types = [];
+
+  function done(title, text) { f.hidden = true; $("done").hidden = false; $("doneTitle").textContent = title; $("doneText").textContent = text; scrollTo(0, 0); }
+  const q = new URLSearchParams(location.search);
+  if (q.get("paid")) done("Plata a fost primită!", "Ești pe lista de Revelion. Chitanța de la Stripe vine pe email. Ne vedem pe 31 decembrie.");
+  if (q.get("cancel")) show("Plata a fost anulată. Poți încerca din nou mai jos.");
+
+  function selected() { return types.find((t) => t.id === f.querySelector('[name="type"]:checked')?.value); }
+  function update() {
+    const t = selected();
+    $("qtyBox").hidden = !t || t.price_bani === 0;
+    $("total").textContent = t && t.price_bani ? `Total: ${lei(t.price_bani * Number($("qty").value))}` : "";
+    send.textContent = !t ? "Continuă" : t.price_bani ? "Plătește cu cardul" : "Confirmă intrarea";
+  }
+
+  fetch(`${cfg.supabaseUrl}/rest/v1/ticket_types?event_slug=eq.nye-2026&order=sort`, { headers: { apikey: cfg.supabaseAnonKey } })
+    .then((r) => r.json()).then((rows) => {
+      types = Array.isArray(rows) ? rows.filter((t) => !t.sales_until || new Date(t.sales_until) > new Date()) : [];
+      $("types").innerHTML = types.length ? types.map((t) => `<label class="ch"><input type="radio" name="type" value="${esc(t.id)}"><span>${esc(t.label_ro)}${t.price_bani ? ` · <b>${esc(lei(t.price_bani))}</b> / persoană` : ""}</span></label>`).join("")
+        : `<p class="small">Înscrierile pentru Revelion s-au închis.</p>`;
+      f.querySelectorAll('[name="type"]').forEach((i) => i.addEventListener("change", update));
+    }).catch(() => { $("types").innerHTML = `<p class="small">Nu am putut încărca biletele. Reîncarcă pagina.</p>`; });
+  $("qty").addEventListener("change", update);
+
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const t = selected(), miss = [];
+    if (!t) miss.push("tipul de acces");
+    if (!$("full_name").value.trim()) miss.push("nume");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim())) miss.push("email");
+    if ($("phone").value.replace(/\D/g, "").length < 9) miss.push("telefon");
+    if (!$("refund").checked) miss.push("politica de rambursare");
+    if (!$("privacy").checked) miss.push("politica de confidențialitate");
+    if (captchaOn && !(window.hcaptcha?.getResponse() ?? "")) miss.push("verificarea anti-spam");
+    if (miss.length) return show("Mai completează: " + esc(miss.join(", ")) + ".");
+    send.disabled = true; const label = send.textContent; send.textContent = "Se trimite…";
+    try {
+      const r = await fetch(cfg.fn("ticket"), {
+        method: "POST", headers: { "Content-Type": "application/json", apikey: cfg.supabaseAnonKey },
+        body: JSON.stringify({
+          website: f.website.value, captcha: window.hcaptcha?.getResponse() ?? "",
+          ticket_type_id: t.id, quantity: t.price_bani ? Number($("qty").value) : 1,
+          full_name: $("full_name").value.trim(), email: $("email").value.trim(), phone: $("phone").value.trim(),
+          note: $("note").value.trim(), refund_policy: true, privacy: true,
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (j.url) { location.href = j.url; return; }
+      if (r.ok && j.ok) return done("Ești pe listă!", "Intrarea la bar e confirmată. Ne vedem pe 31 decembrie la Până Mâine Bar.");
+      show(({ sold_out: "Nu mai sunt locuri pentru acest tip de bilet.", sales_closed: "Înscrierile pentru acest bilet s-au închis.",
+              payments_not_ready: "Plata online nu e încă activă. Revino în curând sau scrie-ne.",
+              captcha: "Verificarea anti-spam a eșuat. Încearcă din nou." })[j.error] || "Ceva n-a mers. Încearcă din nou.");
+    } catch { show("Nu ne-am putut conecta. Încearcă din nou."); }
+    window.hcaptcha?.reset();
+    send.disabled = false; send.textContent = label;
+  });
+
+  if (!captchaOn) $("captcha").hidden = true;
+  else {
+    window.hcOnload = () => window.hcaptcha.render("captcha", { sitekey: cfg.hcaptchaSiteKey, theme: "dark" });
+    const sc = document.createElement("script");
+    sc.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=hcOnload&hl=ro"; sc.async = true;
+    document.head.appendChild(sc);
+  }
+}
+</script>
+</body>
+</html>
