@@ -1,516 +1,240 @@
 <!DOCTYPE html>
 <html lang="ro" id="html-root">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-en="Offline | Real connection in Bucharest">Offline | Conectare reală în București</title>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            background-color: #000000;
-            color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            margin: 0;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-
-        /* Prima secțiune (Hero) */
-        .hero-section {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 120px 20px;
-            box-sizing: border-box;
-        }
-        .hero-text {
-            font-size: 2.8rem;
-            font-weight: 700;
-            line-height: 1.3;
-            color: #ffffff;
-            letter-spacing: -0.5px;
-            margin: 0 0 20px 0;
-        }
-        .spark {
-            background: linear-gradient(135deg, #ff2a85 0%, #ff75bc 50%, #441128 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero-subtitle {
-            font-size: 1.15rem;
-            color: #a0a0a0;
-            max-width: 600px;
-            line-height: 1.6;
-            margin: 0 0 30px 0;
-        }
-
-        /* Stilul butonului de Call to Action în culorile "spark" */
-        .cta-btn {
-            background: linear-gradient(135deg, #ff2a85 0%, #ff75bc 100%);
-            color: #ffffff;
-            padding: 14px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 1rem;
-            font-weight: 600;
-            box-shadow: 0 10px 20px rgba(255, 42, 133, 0.3);
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-        .cta-btn:hover {
-            opacity: 0.9;
-            transform: translateY(-2px);
-            box-shadow: 0 15px 25px rgba(255, 42, 133, 0.4);
-        }
-
-        /* Grupul de butoane din Hero și butonul dedicat NYE */
-        .hero-cta-stack {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-        }
-        .cta-btn-nye {
-            background: linear-gradient(135deg, #ff2a85 0%, #ff75bc 100%);
-            color: #ffffff;
-            padding: 16px 34px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-size: 1.05rem;
-            font-weight: 700;
-            box-shadow: 0 12px 24px rgba(255, 42, 133, 0.4);
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
-        .cta-btn-nye:hover {
-            opacity: 0.95;
-            transform: translateY(-2px);
-            box-shadow: 0 16px 30px rgba(255, 42, 133, 0.55);
-        }
-
-        /* Secțiunile detaliate (Grilă comună) */
-        .details-section {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 140px 40px;
-            max-width: 1200px;
-            margin: 0 auto;
-            box-sizing: border-box;
-        }
-        .details-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 60px;
-            align-items: center;
-            width: 100%;
-        }
-        .details-content h2 {
-            font-size: 2.2rem;
-            margin-bottom: 35px;
-            color: #ffffff;
-            text-align: left;
-        }
-        .reason-box {
-            margin-bottom: 25px;
-            text-align: left;
-        }
-        .reason-box strong {
-            color: #ff75bc;
-            font-size: 1.1rem;
-            display: block;
-            margin-bottom: 6px;
-        }
-        .reason-box p {
-            color: #a0a0a0;
-            font-size: 1rem;
-            line-height: 1.6;
-            margin: 0;
-        }
-        .details-image-container {
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .details-image-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 70px;
-            background: linear-gradient(to bottom, #000000 0%, rgba(0,0,0,0) 100%);
-            z-index: 2;
-            pointer-events: none;
-        }
-        .details-image-container img {
-            width: 100%;
-            height: auto;
-            max-height: 450px;
-            display: block;
-            object-fit: cover;
-            object-position: center 40%;
-        }
-
-        /* Container specific pentru video */
-        .video-container {
-            position: relative;
-            width: 100%;
-            max-width: 800px;
-            margin: 40px auto 0 auto;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            background-color: #000000;
-            cursor: pointer;
-        }
-        .video-container video {
-            width: 100%;
-            height: auto;
-            display: block;
-            max-height: 500px;
-            object-fit: cover;
-        }
-        .custom-play-btn {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 70px;
-            height: 70px;
-            background: linear-gradient(135deg, #ff2a85 0%, #ff75bc 100%);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 10px 25px rgba(255, 42, 133, 0.5);
-            transition: all 0.3s ease;
-            z-index: 10;
-            pointer-events: none;
-        }
-        .custom-play-btn svg {
-            width: 28px;
-            height: 28px;
-            fill: #ffffff;
-            margin-left: 3px;
-        }
-        .video-container:hover .custom-play-btn {
-            transform: translate(-50%, -50%) scale(1.1);
-            box-shadow: 0 15px 30px rgba(255, 42, 133, 0.7);
-        }
-        .video-container.playing .custom-play-btn {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        /* Stil comun pentru secțiunile text simple */
-        .text-section {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 140px 40px;
-            box-sizing: border-box;
-        }
-        .text-content-inner h2 {
-            font-size: 2.2rem;
-            margin-bottom: 25px;
-            color: #ffffff;
-            text-align: left;
-        }
-        .text-content-inner p {
-            color: #a0a0a0;
-            font-size: 1.15rem;
-            line-height: 1.8;
-            margin: 0 0 16px 0;
-            text-align: left;
-        }
-        .text-content-inner p:last-child {
-            margin-bottom: 0;
-        }
-        
-        /* Subsolul paginii */
-        .footer-section {
-            text-align: center;
-            padding: 100px 20px 60px 20px;
-            width: 100%;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            box-sizing: border-box;
-            margin-top: 100px;
-        }
-        .footer-section img {
-            max-width: 150px;
-            height: auto;
-        }
-        .footer-socials {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-        }
-        .social-icon-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        .social-icon-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: #ffffff;
-            transition: fill 0.3s ease;
-        }
-        .social-icon-btn:hover {
-            background-color: #ffffff;
-            border-color: #ffffff;
-        }
-        .social-icon-btn:hover svg {
-            fill: #000000;
-        }
-        .terms-link {
-            color: #a0a0a0;
-            font-size: 0.85rem;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        .terms-link:hover {
-            color: #ffffff;
-        }
-
-        /* --- OPTIMIZARE PENTRU TELEFOANE --- */
-        @media (max-width: 768px) {
-            .hero-section {
-                padding: 100px 20px;
-            }
-            .hero-text {
-                font-size: 2rem;
-            }
-            .hero-subtitle {
-                font-size: 1rem;
-                padding: 0 10px;
-            }
-            .cta-btn {
-                padding: 12px 24px;
-                font-size: 0.95rem;
-            }
-            .cta-btn-nye {
-                padding: 14px 28px;
-                font-size: 0.98rem;
-            }
-            .details-section, .text-section {
-                padding: 90px 20px;
-            }
-            .details-grid {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-            .details-content h2, .text-content-inner h2 {
-                text-align: center;
-                font-size: 1.8rem;
-                margin-bottom: 25px;
-            }
-            .reason-box {
-                text-align: left;
-            }
-            .details-image-container img {
-                max-height: 250px;
-                width: 100%;
-                object-fit: cover;
-            }
-            .video-container {
-                max-width: 100%;
-                margin-top: 30px;
-            }
-            .custom-play-btn {
-                width: 55px;
-                height: 55px;
-            }
-            .custom-play-btn svg {
-                width: 22px;
-                height: 22px;
-            }
-            .text-content-inner p {
-                font-size: 1.05rem;
-                text-align: left;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap">
-    <link rel="stylesheet" href="css/nav.css">
-    <script src="js/i18n.js"></script>
-    <script src="js/nav.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-en="Offline | Real connection in Bucharest">Offline | Conectare reală în București</title>
+<meta name="description" content="Două ore departe de ecrane. Oameni noi, conversații sincere și loc pentru o conexiune care începe în viața reală." data-en-content="Two hours away from screens. New people, honest conversations, and room for a connection that starts in real life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/nav.css">
+<script src="js/i18n.js"></script>
+<script src="js/nav.js" defer></script>
+<style>
+:root{color-scheme:dark;--pink:#ff2a85;--pink2:#ff75bc;--grey:#a0a0a0;--hair:rgba(255,117,188,.4)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000;color:#fff;font:300 17px/1.7 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}img,video{display:block;max-width:100%}
+h1,h2,h3,.cg{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;line-height:1;letter-spacing:-.01em}
+em{font-style:italic}
+:focus-visible{outline:1px solid var(--pink2);outline-offset:4px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;background:var(--pink);color:#000;transition:background .3s}
+.btn:hover{background:var(--pink2)}
+.btn.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}.btn.o:hover{border-color:var(--pink2)}
+.pk{color:var(--pink2)}
+.orn{display:flex;align-items:center;gap:14px;justify-content:center;color:var(--pink2);font-size:13px;font-weight:500;margin:0 0 22px}
+.orn::before,.orn::after{content:"";width:48px;height:1px;background:var(--hair)}
+/* Homepage: meniul comun e transparent peste video până la primul scroll */
+body.home .site-nav{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;transition:background .4s,border-color .4s}
+body.home .site-nav.solid,body.home .site-nav.is-open{background:rgba(0,0,0,.88);border-bottom-color:rgba(255,117,188,.15);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-<body>
+<body class="home">
 
-    <!-- Meniul comun (css/nav.css, js/nav.js) -->
-    <header class="site-nav" id="siteNav">
-        <a href="index.html" class="site-nav__logo" aria-label="Offline">Offline<span>.</span></a>
-        <button type="button" class="site-nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Deschide meniul"><span></span><span></span><span></span></button>
-        <nav class="site-nav__menu" id="navMenu" aria-label="Meniu principal">
-            <a href="index.html" data-ro="Acasă" data-en="Home">Acasă</a>
-            <a href="index.html#cine-suntem" data-ro="Despre noi" data-en="About us">Despre noi</a>
-            <a href="calendar.html" data-ro="Calendar" data-en="Calendar">Calendar</a>
-            <a href="galerie.html" data-ro="Galerie" data-en="Gallery">Galerie</a>
-            <a href="faq.html" data-ro="FAQ" data-en="FAQ">FAQ</a>
-            <a href="feedback.html" data-ro="Feedback" data-en="Feedback">Feedback</a>
-            <a href="nye.html" class="site-nav__nye" data-until="2027-01-01T00:00:00+02:00" data-ro="Revelion" data-en="New Year's Eve">Revelion</a>
-            <button type="button" class="site-nav__lang" id="langToggle">EN</button>
-            <a href="aplica.html" class="site-nav__cta" data-ro="Înscrie-te" data-en="Sign up">Înscrie-te</a>
-        </nav>
-    </header>
+<!-- Meniul comun (css/nav.css, js/nav.js) -->
+<header class="site-nav" id="siteNav">
+    <a href="index.html" class="site-nav__logo" aria-label="Offline">Offline<span>.</span></a>
+    <button type="button" class="site-nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Deschide meniul"><span></span><span></span><span></span></button>
+    <nav class="site-nav__menu" id="navMenu" aria-label="Meniu principal">
+        <a href="index.html" data-ro="Acasă" data-en="Home">Acasă</a>
+        <a href="index.html#cine-suntem" data-ro="Despre noi" data-en="About us">Despre noi</a>
+        <a href="calendar.html" data-ro="Calendar" data-en="Calendar">Calendar</a>
+        <a href="galerie.html" data-ro="Galerie" data-en="Gallery">Galerie</a>
+        <a href="faq.html" data-ro="FAQ" data-en="FAQ">FAQ</a>
+        <a href="feedback.html" data-ro="Feedback" data-en="Feedback">Feedback</a>
+        <a href="nye.html" class="site-nav__nye" data-until="2027-01-01T00:00:00+02:00" data-ro="Revelion" data-en="New Year's Eve">Revelion</a>
+        <button type="button" class="site-nav__lang" id="langToggle">EN</button>
+        <a href="aplica.html" class="site-nav__cta" data-ro="Înscrie-te" data-en="Sign up">Înscrie-te</a>
+    </nav>
+</header>
 
-    <!-- Prima secțiune (Hero) -->
-    <div class="hero-section">
-        <h1 class="hero-text" id="heroTitle" data-en="Less scroll.<br>More <span class='spark'>spark.</span>">
-            Mai puțin scroll.<br>Mai mult <span class="spark">spark.</span>
-        </h1>
-        <p class="hero-subtitle" id="heroSubtitle" data-en="Two hours away from screens. New people, honest conversations, and room for a connection that starts in real life.">
-            Două ore departe de ecrane. Oameni noi, conversații sincere și loc pentru o conexiune care începe în viața reală.
-        </p>
-        <div class="hero-cta-stack">
-            <!-- Butonul de înscriere: formularul de aplicare -->
-            <a href="aplica.html" class="cta-btn" id="ctaButton" data-en="Register now">Înscrie-te acum</a>
-            <!-- Butonul de înscriere NYE chiar sub înscrierea normală -->
-            <a href="nye.html" class="cta-btn-nye" id="ctaNyeButton" data-en="NYE Registration">Înscriere NYE</a>
-        </div>
+<main>
+<style>
+.hero{position:relative;height:100svh;min-height:720px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(1) brightness(.35);transform:scale(1.06);transition:filter 1.6s,transform 2.4s}
+.off .hero video{filter:brightness(.55) sepia(.12) saturate(1.15);transform:scale(1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 60% at 50% 50%,rgba(0,0,0,.2),rgba(0,0,0,.85))}
+.frame{position:absolute;inset:96px 24px 24px;border:1px solid rgba(255,255,255,.12);pointer-events:none;transition:border-color 1s}
+.off .frame{border-color:var(--hair)}
+.hero h1{font-size:clamp(60px,10vw,160px);margin:0 0 26px}
+.hero h1 em{color:#999;transition:color 1s}
+.off .hero h1 em{color:var(--pink)}
+.hero p{font-size:clamp(17px,1.5vw,19px);color:#ddd;max-width:32em;margin:0 auto 34px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.sw{display:inline-flex;align-items:center;gap:12px;background:none;border:0;color:#ccc;font:400 14px Inter,sans-serif;cursor:pointer;margin-bottom:30px;min-height:44px}
+.tr{width:56px;height:26px;border-radius:999px;border:1px solid rgba(255,255,255,.5);position:relative;transition:border-color .5s,background .5s}
+.kn{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .5s}
+.off .tr{border-color:var(--pink);background:rgba(255,42,133,.25)}.off .kn{transform:translateX(30px);background:var(--pink)}
+.l2{display:none}.off .l1{display:none}.off .l2{display:inline;color:var(--pink2)}
+.ntfs{position:absolute;left:50%;top:112px;transform:translateX(-50%);width:min(340px,84vw);display:flex;flex-direction:column;gap:8px;transition:opacity .6s,transform .7s}
+.ntf{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;background:rgba(30,30,30,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.45;text-align:left;font-weight:400}
+.ntf i{flex:none;width:30px;height:30px;border-radius:9px;background:#555}
+.ntf b{display:block;font-weight:600}.ntf span{color:#bbb}
+.off .ntfs{opacity:0;transform:translate(-50%,-30px);pointer-events:none}
+.pz{position:absolute;right:36px;bottom:30px;background:none;border:0;color:#aaa;font:400 12px Inter,sans-serif;cursor:pointer;min-height:44px}
+.hin{position:relative;padding-top:120px}
+@media(max-width:860px){.ntf:nth-child(n+2){display:none}.ntfs{top:92px}.frame{inset:80px 12px 12px}.hin{padding-top:120px}.pz{right:20px;bottom:16px}}
+</style>
+<section class="hero">
+    <video id="bg" src="video.mp4" poster="poster.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="ntfs" aria-hidden="true">
+        <div class="ntf"><i></i><div><b data-en="3 new messages">3 mesaje noi</b><span data-en="You have a new match. Say something!">Ai un match nou. Scrie-i ceva!</span></div></div>
+        <div class="ntf"><i></i><div><b data-en="Notification">Notificare</b><span data-en="Someone liked your story">Cineva ți-a apreciat povestea</span></div></div>
     </div>
-
-    <!-- Secțiunea Cine suntem -->
-    <div id="cine-suntem" class="text-section">
-        <div class="details-grid" style="align-items: center;">
-            <div class="text-content-inner">
-                <h2 id="aboutTitle" data-en="Who <span class=&quot;spark&quot;>we are</span>">Cine <span class="spark">suntem</span></h2>
-                <p id="aboutText" data-en="Andreea and Ana! We refused to accept that modern socialization has to come down to a phone screen. We are the team creating a warm, safe, and welcoming sanctuary for anyone looking for real people, sincere discussions, and an unmasked atmosphere.">Andreea și Ana! Noi am refuzat să mai acceptam că socializarea modernă trebuie să se rezume la ecranul telefonului. Suntem echipa care creează un refugiu cald, sigur și primitor pentru oricine caută oameni reali, discuții sincere și atmosferă fără mască.</p>
-            </div>
-            <div class="details-image-container">
-                <img src="date.jpeg" alt="Andreea și Ana">
-            </div>
-        </div>
+    <div class="wrap hin">
+        <button class="sw" id="sw" type="button" aria-pressed="false"><span class="tr"><span class="kn"></span></span><span class="l1" data-en="You're online. Put it away.">Ești online. Lasă-l deoparte.</span><span class="l2" data-en="Now you're Offline.">Acum ești Offline.</span></button>
+        <h1 data-en="Less scroll.<br>More <em>spark.</em>">Mai puțin scroll.<br>Mai mult <em>spark.</em></h1>
+        <p data-en="Two hours away from screens. New people, honest conversations, and room for a connection that starts in real life.">Două ore departe de ecrane. Oameni noi, conversații sincere și loc pentru o conexiune care începe în viața reală.</p>
+        <div class="ctas"><a class="btn" href="aplica.html" data-en="Register now">Înscrie-te acum</a><a class="btn o" href="calendar.html" data-en="View calendar">Vezi calendarul</a></div>
     </div>
+    <button class="pz" id="pause" type="button">Pauză fundal</button>
+</section>
 
-    <!-- Secțiunea Povestea Offline -->
-    <div id="why-offline" class="details-section">
-        <div class="details-grid">
-            
-            <!-- Stânga: Textul explicativ -->
-            <div class="details-content">
-                <h2 id="sectionTitle" data-en="Offline <span class=&quot;spark&quot;>Story</span>">Povestea <span class="spark">Offline</span></h2>
-                
-                <div class="reason-box">
-                    <strong id="reason1Title" data-en="Swipe Fatigue">Oboseala de aplicații (Swipe Fatigue)</strong>
-                    <p id="reason1Text" data-en="Born from the frustration of sterile online chats that rarely turn into real-life meetups.">Din frustrarea generată de conversațiile sterile online, care rareori devin întâlniri reale.</p>
-                </div>
+<style>
+.nye{padding:100px 0 40px}
+.inv{max-width:760px;margin:0 auto;text-align:center;border:1px solid var(--hair);padding:56px 32px;position:relative}
+.inv::before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,117,188,.15);pointer-events:none}
+.inv h2{font-size:clamp(46px,6vw,80px);margin:0 0 16px}
+.inv h2 em{color:var(--pink)}
+.inv p{margin:0 auto 28px;color:#ccc;max-width:30em}
+.inv .btn{position:relative}
+.sec{padding:110px 0}
+.sec h2.t{font-size:clamp(52px,7vw,104px);margin:0 0 18px;text-align:center}
+.sec h2.t em{color:var(--pink)}
+.lead{color:var(--grey);text-align:center;margin:0}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;margin-top:64px}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
+.about .names{font-size:clamp(40px,4.4vw,64px);margin:0 0 22px}
+.about .names em{color:var(--pink)}
+.about p.b{font-size:clamp(18px,1.6vw,21px);color:#ddd;margin:0}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:40px}}
+</style>
+<section class="nye" id="nye" data-until="2027-01-01T00:00:00+02:00"><div class="wrap"><div class="inv">
+    <p class="orn" data-en="31 December">31 decembrie</p>
+    <h2 data-en="Offline <em>New Year's Eve</em>">Revelion <em>Offline</em></h2>
+    <p data-en="Până Mâine Bar · 31 December · ticket with buffet or free entry at the bar">Până Mâine Bar · 31 decembrie · bilet cu bufet sau intrare liberă la bar</p>
+    <a class="btn" href="nye.html" data-en="NYE Registration">Înscriere NYE</a>
+</div></div></section>
 
-                <div class="reason-box">
-                    <strong id="reason2Title" data-en="Lack of Authentic Spaces">Lipsa spațiilor de conectare autentică</strong>
-                    <p id="reason2Text" data-en="Outside of crowded clubs or loud bars, it's hard to find a place where you can have a real conversation with a stranger without it feeling awkward.">În afara cluburilor aglomerate sau a barurilor gălăgioase, e greu să găsești un loc unde să poți purta o conversație reală cu un străin fără să fie ciudat sau stânjenitor.</p>
-                </div>
-
-                <div class="reason-box">
-                    <strong id="reason3Title" data-en="The Need for Presence">Nevoia de prezență</strong>
-                    <p id="reason3Text" data-en="Driven by the desire to live moments you feel rather than post for validation — no notifications, no filters, and no algorithms.">Din dorința de a trăi momente pe care nu le postezi pentru validare, ci le simți — fără notificări, fără filtre și fără algoritmi.</p>
-                </div>
-            </div>
-
-            <!-- Dreapta: Imaginea off.jpeg -->
-            <div class="details-image-container">
-                <img src="off.jpeg" alt="Offline Vibe">
-            </div>
-
-        </div>
+<section class="sec" id="cine-suntem"><div class="wrap">
+    <p class="orn" data-en="Who we are">Cine suntem</p>
+    <div class="about">
+        <img src="date.jpeg" alt="Andreea și Ana la o seară Offline" data-en-alt="Andreea and Ana at an Offline evening" loading="lazy">
+        <div><h2 class="names" data-en="Andreea <em>and</em> Ana.">Andreea <em>și</em> Ana.</h2><p class="b" data-en="We refused to accept that modern socialization has to come down to a phone screen. We are the team creating a warm, safe, and welcoming sanctuary for anyone looking for real people, sincere discussions, and an unmasked atmosphere.">Noi am refuzat să mai acceptăm că socializarea modernă trebuie să se rezume la ecranul telefonului. Suntem echipa care creează un refugiu cald, sigur și primitor pentru oricine caută oameni reali, discuții sincere și atmosferă fără mască.</p></div>
     </div>
+</div></section>
 
-    <!-- Secțiunea Misiunea Offline și video.mp4 -->
-    <div id="misiunea" class="text-section">
-        <div class="text-content-inner">
-            <h2 id="missionTitle" data-en="Offline <span class=&quot;spark&quot;>Mission</span>">Misiunea <span class="spark">Offline</span></h2>
-            <p id="missionText1" data-en="Our mission is disconnecting to reconnect.">Misiunea noastră este deconectarea pentru reconectare (Disconnect to reconnect).</p>
-            <p id="missionText2" data-en="To create a space where anyone coming alone feels integrated and welcome from the very first minutes.">Să creăm un spațiu în care oricine vine singur să se simtă integrat și binevenit încă din primele minute.</p>
-            <p id="missionText3" data-en="To build a community, not just an event: To prove that people in Bucharest still want new friendships, sincere laughter, and real chemistry, and all they were missing was the right context.">Să construim o comunitate, nu doar un eveniment: Să demonstrăm că oamenii din București încă își doresc prietenii noi, râsete sincere și chimie reală, iar tot ce le lipsea era contextul potrivit.</p>
-        </div>
-
-        <!-- Video cu buton de play custom -->
-        <div class="video-container" id="videoContainer" onclick="toggleVideoPlay()">
-            <video id="customVideo" playsinline preload="metadata">
-                <source src="video.mp4" type="video/mp4">
-                Browserul tău nu suportă elementul video.
-            </video>
-            <div class="custom-play-btn" id="playBtn">
-                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-        </div>
+<style>
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--hair)}
+.c3{padding:40px 32px 12px;border-left:1px solid var(--hair);text-align:center}
+.c3:first-child{border-left:0}
+.c3 small{display:block;font-size:12px;color:#8a8a8a;margin-bottom:6px}
+.c3 s{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:26px;color:#999;text-decoration-color:var(--pink);text-decoration-thickness:1px}
+.c3 .div{width:1px;height:40px;background:var(--hair);margin:22px auto}
+.c3 h3{font-size:clamp(30px,2.8vw,40px);margin:0 0 14px;font-weight:400}
+.c3 p{margin:0;color:#c8c8c8;font-size:16px}
+@media(max-width:900px){.cols3{grid-template-columns:1fr}.c3{border-left:0;border-bottom:1px solid var(--hair);padding:36px 8px}}
+</style>
+<section class="sec" id="why-offline" style="padding-top:20px"><div class="wrap">
+    <p class="orn" data-en="Where it all began">De unde a pornit totul</p><h2 class="t" data-en="Offline <em>Story</em>">Povestea <em>Offline</em></h2>
+    <div class="cols3">
+        <div class="c3"><small>online</small><s data-en="Swipe, match, silence">Swipe, match, tăcere</s><div class="div"></div><h3 data-en="Swipe Fatigue">Oboseala de aplicații</h3><p data-en="Born from the frustration of sterile online chats that rarely turn into real-life meetups.">Din frustrarea generată de conversațiile sterile online, care rareori devin întâlniri reale.</p></div>
+        <div class="c3"><small>online</small><s data-en="Music too loud">Muzică prea tare</s><div class="div"></div><h3 data-en="Lack of Authentic Spaces">Lipsa spațiilor de conectare autentică</h3><p data-en="Outside of crowded clubs or loud bars, it's hard to find a place where you can have a real conversation with a stranger without it feeling awkward.">În afara cluburilor aglomerate sau a barurilor gălăgioase, e greu să găsești un loc unde să poți purta o conversație reală cu un străin fără să fie ciudat sau stânjenitor.</p></div>
+        <div class="c3"><small>online</small><s data-en="Posted for likes">Postat pentru like-uri</s><div class="div"></div><h3 data-en="The Need for Presence">Nevoia de prezență</h3><p data-en="Driven by the desire to live moments you feel rather than post for validation: no notifications, no filters, and no algorithms.">Din dorința de a trăi momente pe care nu le postezi pentru validare, ci le simți: fără notificări, fără filtre și fără algoritmi.</p></div>
     </div>
+</div></section>
 
-    <!-- Secțiunea Calendar Evenimente Headliner -->
-    <div class="text-section" style="text-align: center;">
-        <div class="text-content-inner" style="max-width: 800px; margin: 0 auto;">
-            <h2 id="calendarHeadTitle" data-en="Event <span class=&quot;spark&quot;>Calendar</span>" style="text-align: center;">Calendar <span class="spark">Evenimente</span></h2>
-            <p id="calendarHeadText" data-en="Check when our next meetup in Bucharest is taking place and secure your spot for the next Offline experience." style="text-align: center; margin-bottom: 30px;">Vezi când este următoarea noastră întâlnire în București și rezervă-ți locul pentru următoarea experiență Offline.</p>
-            <a href="calendar.html" class="cta-btn" id="calendarHeadBtn" data-en="View calendar">Vezi calendarul</a>
-        </div>
+<style>
+.mission{padding:120px 0;text-align:center;background:radial-gradient(50% 50% at 50% 30%,rgba(255,42,133,.12),rgba(255,42,133,0) 70%)}
+.mission .q{font-size:clamp(56px,9vw,144px);margin:0 auto 56px;max-width:10em}
+.mission .q em{color:var(--pink)}
+.mission .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:0 auto 72px;max-width:1000px}
+.mission .cols p{margin:0;color:#ddd;font-size:16px}
+.vid{position:relative;overflow:hidden;border:1px solid var(--hair);padding:10px}
+.vid video{width:100%;max-height:620px;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:110px;height:110px;border-radius:50%;border:1px solid var(--pink2);background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer;color:#fff}
+.play:hover{background:var(--pink)}
+.vid.on .play{display:none}
+@media(max-width:860px){.mission .cols{grid-template-columns:1fr;gap:20px}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;padding:40px 0 120px}
+.lk{text-decoration:none;display:block;text-align:center}
+.lk .im{overflow:hidden;border:1px solid var(--hair);padding:10px;margin-bottom:28px}
+.lk img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.6) brightness(.8);transition:filter .8s,transform 1.2s}
+.lk:hover img{filter:none;transform:scale(1.03)}
+.lk h2{font-size:clamp(38px,4vw,56px);margin:0 0 12px}
+.lk h2 em{color:var(--pink)}
+.lk p{margin:0 auto 14px;color:#c8c8c8;max-width:28em}
+.lk span{color:var(--pink2);font-size:14px;font-weight:500}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+</style>
+<section class="mission" id="misiunea"><div class="wrap">
+    <p class="orn" data-en="The Offline mission">Misiunea Offline</p>
+    <p class="q cg" data-en="Disconnect to <em>reconnect.</em>">Deconectare pentru <em>reconectare.</em></p>
+    <div class="cols">
+        <p data-en="To create a space where anyone coming alone feels integrated and welcome from the very first minutes.">Să creăm un spațiu în care oricine vine singur să se simtă integrat și binevenit încă din primele minute.</p>
+        <p data-en="To build a community, not just an event.">Să construim o comunitate, nu doar un eveniment.</p>
+        <p data-en="To prove that people in Bucharest still want new friendships, sincere laughter, and real chemistry, and all they were missing was the right context.">Să demonstrăm că oamenii din București încă își doresc prietenii noi, râsete sincere și chimie reală, iar tot ce le lipsea era contextul potrivit.</p>
     </div>
+    <div class="vid" id="vid"><video src="video.mp4" poster="poster.jpg" playsinline preload="metadata"></video><button class="play" type="button" aria-label="Pornește video cu sunet" data-en-aria-label="Play video with sound"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+</div></section>
 
-    <!-- Secțiunea Galerie Foto Headliner -->
-    <div class="text-section" style="text-align: center;">
-        <div class="text-content-inner" style="max-width: 800px; margin: 0 auto;">
-            <h2 id="galleryHeadTitle" data-en="Photo <span class=&quot;spark&quot;>Gallery</span>" style="text-align: center;">Galerie <span class="spark">Foto</span></h2>
-            <p id="galleryHeadText" data-en="Smiles, real connections, and moments captured at our meetups. Take a peek into the Offline universe." style="text-align: center; margin-bottom: 30px;">Zâmbete, conexiuni reale și momente surprinse la întâlnirile noastre. Aruncă o privire în universul Offline.</p>
-            <a href="galerie.html" class="cta-btn" id="galleryHeadBtn" data-en="View photo gallery">Vezi galeria foto</a>
-        </div>
+<section id="calendar"><div class="wrap duo">
+    <a class="lk" href="calendar.html"><div class="im"><img src="off.jpeg" alt="" loading="lazy"></div><h2 data-en="Event <em>Calendar</em>">Calendar <em>evenimente</em></h2><p data-en="Check when our next meetup in Bucharest is taking place and secure your spot for the next Offline experience.">Vezi când este următoarea noastră întâlnire în București și rezervă-ți locul pentru următoarea experiență Offline.</p><span data-en="View calendar →">Vezi calendarul →</span></a>
+    <a class="lk" href="galerie.html"><div class="im"><img src="date.jpeg" alt="" loading="lazy" style="object-position:center 30%"></div><h2 data-en="Photo <em>Gallery</em>">Galerie <em>foto</em></h2><p data-en="Smiles, real connections, and moments captured at our meetups. Take a peek into the Offline universe.">Zâmbete, conexiuni reale și momente surprinse la întâlnirile noastre. Aruncă o privire în universul Offline.</p><span data-en="View photo gallery →">Vezi galeria foto →</span></a>
+</div></section>
+</main>
+
+<style>
+footer{border-top:1px solid var(--hair);padding:56px 0 40px;text-align:center}
+footer .logo{font-size:44px;display:inline-block;margin-bottom:24px;text-decoration:none;font-weight:400}
+footer .links{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;color:var(--grey);font-size:14px;margin-bottom:24px}
+footer .links a{text-decoration:none}footer .links a:hover{color:#fff}
+.soc{display:flex;gap:12px;justify-content:center}
+.soc a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--hair);border-radius:50%;transition:border-color .3s,background .3s}
+.soc a:hover{border-color:var(--pink2);background:rgba(255,42,133,.15)}
+.soc svg{width:18px;height:18px;fill:#fff}
+</style>
+<footer><div class="wrap">
+    <a class="logo cg" href="index.html">Offline<em class="pk">.</em></a>
+    <div class="links"><a href="faq.html">FAQ</a><a href="feedback.html">Feedback</a><a href="terms.html" data-en="Terms and Conditions">Termeni și Condiții</a><a href="confidentialitate.html" data-en="Privacy">Confidențialitate</a></div>
+    <div class="soc">
+        <a href="https://www.instagram.com/getoffline404" target="_blank" rel="noopener" aria-label="Instagram @getoffline404"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.37 14.5 5 15.5 5H18V0h-3.808C10.5 0 9 1.5 9 4.615V8z"/></svg></a>
     </div>
+</div></footer>
 
-    <!-- Subsolul paginii cu Logo, Social Media și Termeni -->
-    <div class="footer-section">
-        <img src="WhatsApp Image 2026-09-15 at 09.19.50.jpeg" alt="OFFLINE">
-        <div class="footer-socials">
-            <!-- Instagram -->
-            <a href="https://www.instagram.com/getoffline404" target="_blank" class="social-icon-btn" title="Instagram">
-                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            </a>
-            <!-- Facebook -->
-            <a href="https://www.facebook.com" target="_blank" class="social-icon-btn" title="Facebook">
-                <svg viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.37 14.5 5 15.5 5H18V0h-3.808C10.5 0 9 1.5 9 4.615V8z"/></svg>
-            </a>
-        </div>
-        <a href="terms.html" class="terms-link" id="termsText" data-en="Terms and Conditions">Termeni și Condiții</a>
-    </div>
+<script>
+{
+    const nav=document.getElementById('siteNav');
+    const onScroll=()=>nav.classList.toggle('solid',scrollY>60);
+    addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-    <!-- Script complet pentru comutarea limbilor și redarea video -->
-    <script>
+    // Secțiunea de Revelion dispare singură după data din data-until
+    document.querySelectorAll('main [data-until]').forEach(el=>{if(new Date()>=new Date(el.getAttribute('data-until')))el.remove()});
 
-        function toggleVideoPlay() {
-            const video = document.getElementById('customVideo');
-            const container = document.getElementById('videoContainer');
+    // Comutatorul Online / Offline
+    const b=document.body,sw=document.getElementById('sw');
+    const set=on=>{b.classList.toggle('off',on);sw.setAttribute('aria-pressed',on)};
+    sw.addEventListener('click',()=>set(!b.classList.contains('off')));
 
-            if (video.paused) {
-                video.play();
-                container.classList.add('playing');
-                video.setAttribute('controls', 'controls');
-            } else {
-                video.pause();
-                container.classList.remove('playing');
-                video.removeAttribute('controls');
-            }
-        }
-    </script>
+    // Video de fundal (oprit dacă utilizatorul cere mai puțină mișcare)
+    const bg=document.getElementById('bg'),pb=document.getElementById('pause'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+    const label=()=>{pb.textContent=bg.paused?I18N.t('Pornește fundal','Play background'):I18N.t('Pauză fundal','Pause background')};
+    bg.addEventListener('play',label);bg.addEventListener('pause',label);I18N.onChange(label);
+    const apply=()=>{if(rm.matches)bg.pause();else bg.play().catch(label);label()};
+    apply();rm.addEventListener('change',apply);
+    if(rm.matches)set(true);else setTimeout(()=>set(true),2000);
+    pb.addEventListener('click',()=>{if(bg.paused)bg.play().catch(()=>{});else bg.pause()});
 
+    // Video cu sunet din secțiunea Misiune
+    const v=document.getElementById('vid'),video=v.querySelector('video');
+    v.querySelector('.play').addEventListener('click',()=>{bg.pause();v.classList.add('on');video.controls=true;video.play().catch(()=>{})});
+}
+</script>
 </body>
 </html>
