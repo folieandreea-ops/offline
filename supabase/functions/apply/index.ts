@@ -1,7 +1,7 @@
 // Public: membership application. Validates, checks captcha, stores as `pending`.
 import { json, preflight } from "../_shared/http.ts";
 import { admin } from "../_shared/db.ts";
-import { captchaOk } from "../_shared/captcha.ts";
+import { checkCaptcha } from "../_shared/captcha.ts";
 
 const CONSENT_VERSION = "2026-12-19";
 const AGE_BANDS = ["20-26", "27-34", "35-42", "43+"];
@@ -28,8 +28,9 @@ Deno.serve(async (req) => {
   // Honeypot: bots fill hidden fields. Pretend success.
   if (str(b.website)) return json(req, { ok: true });
 
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
-  if (!(await captchaOk(b.captcha, ip))) return json(req, { error: "captcha" }, 400);
+  const cap = await checkCaptcha(b.captcha);
+  // Error codes are hCaptcha's public reason codes (no secrets), returned to help diagnose.
+  if (!cap.ok) return json(req, { error: "captcha", codes: cap.codes }, 400);
 
   const email = str(b.email, 254).toLowerCase();
   const phone = normPhone(str(b.phone, 30));

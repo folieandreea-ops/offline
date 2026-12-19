@@ -103,7 +103,7 @@
       });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) { f.hidden = true; $("done").hidden = false; scrollTo(0, 0); return; }
-      show(j.error === "captcha" ? "Verificarea anti-spam a eșuat. Încearcă din nou." : "Ceva n-a mers. Încearcă din nou.");
+      show(j.error === "captcha" ? "Verificarea anti-spam a eșuat. Încearcă din nou." + (j.codes?.length ? " (" + esc(j.codes.join(", ")) + ")" : "") : "Ceva n-a mers. Încearcă din nou.");
     } catch { show("Nu ne-am putut conecta. Încearcă din nou."); }
     window.hcaptcha?.reset();
     send.disabled = false; send.textContent = "Trimite feedback";
