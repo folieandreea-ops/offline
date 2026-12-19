@@ -22,6 +22,18 @@ Deno.serve(async (req) => {
 
   const s = event.data.object as Stripe.Checkout.Session;
   const bookingId = s.metadata?.booking_id;
+  const ticketId = s.metadata?.ticket_id;
+
+  // Public tickets (NYE etc.)
+  if (ticketId && event.type === "checkout.session.completed" && s.payment_status === "paid") {
+    await admin.from("tickets").update({ status: "paid", hold_expires_at: null })
+      .eq("id", ticketId).in("status", ["awaiting_payment", "expired"]);
+    return new Response("ok", { status: 200 });
+  }
+  if (ticketId && event.type === "checkout.session.expired") {
+    await admin.from("tickets").update({ status: "expired" }).eq("id", ticketId).eq("status", "awaiting_payment");
+    return new Response("ok", { status: 200 });
+  }
 
   if (event.type === "checkout.session.completed" && bookingId && s.payment_status === "paid") {
     // Paid even if the hold lapsed a moment earlier: the money is in, keep the seat.
@@ -33,8 +45,9 @@ Deno.serve(async (req) => {
   } else if (event.type === "charge.refunded") {
     const pi = (event.data.object as Stripe.Charge).payment_intent;
     const list = await stripe.checkout.sessions.list({ payment_intent: String(pi), limit: 1 });
-    const id = list.data[0]?.metadata?.booking_id;
-    if (id) await admin.from("bookings").update({ status: "refunded" }).eq("id", id);
+    const md = list.data[0]?.metadata ?? {};
+    if (md.booking_id) await admin.from("bookings").update({ status: "refunded" }).eq("id", md.booking_id);
+    if (md.ticket_id) await admin.from("tickets").update({ status: "refunded" }).eq("id", md.ticket_id);
   }
   return new Response("ok", { status: 200 });
 });

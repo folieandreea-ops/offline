@@ -14,7 +14,7 @@
 <body>
 <header class="top">
   <a class="logo" href="../index.html">Offline<b>.</b> <span style="font-weight:500;color:#8a8a8a;font-size:15px">admin</span></a>
-  <nav id="tabs" hidden><a href="#" data-tab="apps">Aplicații</a><a href="#" data-tab="events">Evenimente</a><a href="#" data-tab="fb">Feedback</a><a href="#" data-tab="hist">Istoric</a><a href="#" id="logout">Ieși</a></nav>
+  <nav id="tabs" hidden><a href="#" data-tab="apps">Aplicații</a><a href="#" data-tab="events">Evenimente</a><a href="#" data-tab="fb">Feedback</a><a href="#" data-tab="tix">Revelion</a><a href="#" data-tab="hist">Istoric</a><a href="#" id="logout">Ieși</a></nav>
 </header>
 <main class="wide">
   <div id="flash" role="status" aria-live="polite"></div>
@@ -71,6 +71,13 @@
     </div>
     <div id="fbList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px"></div>
   </section>
+  <section id="tix" hidden>
+    <h1>Revelion: bilete</h1>
+    <p class="lead" id="tixSum"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><button class="btn ghost sm" id="csvTix" type="button">Export CSV (noi + istoric)</button></div>
+    <div class="scroll"><table><thead><tr><th>Nume</th><th>Contact</th><th>Bilet</th><th>Buc.</th><th>Status</th><th>Observații</th><th>Check-in</th></tr></thead><tbody id="tixBody"></tbody></table></div>
+  </section>
+
   <section id="hist" hidden>
     <h1>Istoric Microsoft Forms</h1>
     <p class="lead">Răspunsuri importate din formularele vechi. Aplicațiile vechi sunt în tabul Aplicații, marcate „istoric MS Forms”.</p>
@@ -228,6 +235,36 @@
   $("csvFb").addEventListener("click", () => download("feedback.csv",
     [["data","eveniment","nota",...Object.values(FBL),"sursa"], ...fbRows.map((r) => [r.created_at, r.event_label, r.rating, ...Object.keys(FBL).map((k) => r.answers?.[k]), r.source])]));
 
+  // ---- Public tickets (NYE)
+  let tix = [], tixLegacy = [];
+  const TST = { awaiting_payment: "În curs de plată", paid: "Plătit", confirmed: "Confirmat (gratuit)", cancelled: "Anulat", expired: "Expirat", refunded: "Rambursat" };
+  async function loadTix() {
+    const [{ data, error }, { data: leg }] = await Promise.all([
+      sb.from("tickets").select("*, ticket_types(label_ro,event_slug,price_bani)").order("created_at", { ascending: false }),
+      sb.from("legacy_responses").select("*").eq("form", "revelion-2026"),
+    ]);
+    if (error) return flash("err", error.message);
+    tix = data.filter((t) => t.status !== "expired"); tixLegacy = leg ?? [];
+    const sum = (f) => tix.filter(f).reduce((n, t) => n + t.quantity, 0);
+    const paidLei = tix.filter((t) => t.status === "paid").reduce((n, t) => n + t.amount_bani, 0) / 100;
+    $("tixSum").textContent = `Online: ${sum((t) => t.status === "paid")} cu bufet plătite (${paidLei.toLocaleString("ro-RO")} lei), ${sum((t) => t.status === "confirmed")} intrări bar · Din Microsoft Forms: ${tixLegacy.length} (în tabul Istoric)`;
+    $("tixBody").innerHTML = tix.map((t) => `<tr>
+      <td style="font-weight:600">${esc(t.full_name)}</td><td class="small">${esc(t.email)}<br>${esc(t.phone)}</td>
+      <td>${esc(t.ticket_types?.label_ro)}</td><td>${t.quantity}</td>
+      <td><span class="pill ${["paid","confirmed"].includes(t.status) ? "on" : ""}">${TST[t.status]}</span></td>
+      <td class="small">${esc(t.note)}</td>
+      <td>${["paid","confirmed"].includes(t.status) ? `<button class="btn sm ${t.checked_in_at ? "" : "ghost"}" data-tci="${esc(t.id)}" data-on="${t.checked_in_at ? 1 : 0}">${t.checked_in_at ? "Prezent" : "Check-in"}</button>` : ""}</td></tr>`).join("")
+      || `<tr><td colspan="7" class="small">Niciun bilet online încă.</td></tr>`;
+  }
+  $("tixBody").addEventListener("click", async (e) => {
+    const b = e.target.closest("button[data-tci]"); if (!b) return;
+    await sb.from("tickets").update({ checked_in_at: b.dataset.on === "1" ? null : new Date().toISOString() }).eq("id", b.dataset.tci);
+    loadTix();
+  });
+  $("csvTix").addEventListener("click", () => download("revelion.csv", [["sursa","nume","email","telefon","bilet","bucati","status","observatii","trimis"],
+    ...tix.map((t) => ["site", t.full_name, t.email, t.phone, t.ticket_types?.label_ro, t.quantity, t.status, t.note, t.created_at]),
+    ...tixLegacy.map((r) => ["ms_forms", r.full_name, r.email, r.phone, r.data?.["Ce tip de acces dorești?"], 1, "istoric", r.data?.["Meniu (observații)"], r.submitted_at])]));
+
   // ---- Legacy MS Forms
   let hist = [];
   const FORMS = { "revelion-2026": "Revelion Până Mâine Bar", "feedback": "Feedback (vechi)" };
@@ -251,9 +288,9 @@
 
   // ---- Shell
   function show(t) {
-    tab = t; $("apps").hidden = t !== "apps"; $("events").hidden = t !== "events"; $("fb").hidden = t !== "fb"; $("hist").hidden = t !== "hist";
+    tab = t; $("apps").hidden = t !== "apps"; $("events").hidden = t !== "events"; $("fb").hidden = t !== "fb"; $("hist").hidden = t !== "hist"; $("tix").hidden = t !== "tix";
     document.querySelectorAll("#tabs a[data-tab]").forEach((a) => a.style.color = a.dataset.tab === t ? "#fff" : "");
-    ({ apps: loadApps, events: loadEvents, fb: loadFb, hist: loadHist })[t]();
+    ({ apps: loadApps, events: loadEvents, fb: loadFb, hist: loadHist, tix: loadTix })[t]();
   }
   $("tabs").addEventListener("click", async (e) => {
     const a = e.target.closest("a"); if (!a) return; e.preventDefault();
@@ -265,12 +302,12 @@
 
   async function boot(session) {
     $("login").hidden = !!session; $("tabs").hidden = !session;
-    if (!session) { $("apps").hidden = $("events").hidden = $("fb").hidden = $("hist").hidden = true; return; }
+    if (!session) { $("apps").hidden = $("events").hidden = $("fb").hidden = $("hist").hidden = $("tix").hidden = true; return; }
     // The real gate is RLS (is_admin() in the database); this only picks what to show.
     const { data: ok } = await sb.rpc("is_admin");
     if (!ok) {
       flash("err", `${session.user.email} nu are acces de admin.`);
-      $("tabs").hidden = true; $("apps").hidden = $("events").hidden = $("fb").hidden = $("hist").hidden = true;
+      $("tabs").hidden = true; $("apps").hidden = $("events").hidden = $("fb").hidden = $("hist").hidden = $("tix").hidden = true;
       await sb.auth.signOut({ scope: "local" });
       $("login").hidden = false;
       return;
