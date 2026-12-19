@@ -114,7 +114,7 @@
     $("appsTitle").textContent = $("stFilter").value === "pending" ? `${data.length} aplicații de analizat` : "Aplicații";
     $("appsBody").innerHTML = data.map((m, i) => `<tr>
       <td><button class="btn ghost sm" data-open="${i}" style="border:0;padding:0;min-height:0;font-weight:600">${esc(m.full_name)}</button><div class="small">${esc(m.email)}</div></td>
-      <td>${G[m.gender]}</td><td>${esc(m.age_band)}</td><td class="small">${date(m.legacy_submitted_at || m.created_at)}${m.source === "legacy_msforms" ? "<br>istoric MS Forms" : ""}</td>
+      <td>${G[m.gender]}</td><td>${esc(m.age_band)}</td><td class="small">${date(m.legacy_submitted_at || m.created_at)}${m.source === "legacy_msforms" ? "<br>istoric MS Forms" : ""}${/din nou/.test(m.admin_note || "") ? '<br><span style="color:var(--pink2)">a reaplicat</span>' : ""}</td>
       <td><span class="pill ${m.status === "approved" ? "on" : ""}">${ST[m.status]}</span></td>
       <td style="white-space:nowrap">${m.status === "pending" ? `<button class="btn sm" data-ok="${i}">Aprobă</button> <button class="btn ghost sm" data-no="${i}">Respinge</button>` : ""}</td></tr>`).join("")
       || `<tr><td colspan="6" class="small">Nimic aici.</td></tr>`;
@@ -124,6 +124,7 @@
     const a = m.answers ?? {};
     $("detail").innerHTML = `<div class="small">Profil</div><div style="font-size:22px;font-weight:700">${esc(m.full_name)}</div>
       <div class="small" style="margin-bottom:10px">${G[m.gender]} · ${esc(m.age_band)} · ${esc(m.city)} · ${esc(m.phone)}</div>
+      ${m.admin_note ? `<div class="msg ok" style="font-size:13px">${esc(m.admin_note)}</div>` : ""}
       ${Object.entries(LABELS).filter(([k]) => a[k] && String(a[k]).length).map(([k, l]) =>
         `<div style="border-top:1px solid #1f1f1f;padding:9px 0"><div class="small">${l}</div><div style="font-size:14px">${esc(Array.isArray(a[k]) ? a[k].join(", ") : a[k])}</div></div>`).join("")}
       <div style="border-top:1px solid #1f1f1f;padding:9px 0" class="small">Foto: ${m.photo_consent ? "da" : "NU"} · Marketing: ${m.marketing_opt_in ? "da" : "nu"} · Consimțământ ${date(m.consent_at)}</div>`;

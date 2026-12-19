@@ -68,8 +68,19 @@ Deno.serve(async (req) => {
     consent_at: new Date().toISOString(),
   });
 
-  // Duplicate email: answer the same way, so the form can't be used to probe who is a member.
-  if (error && error.code !== "23505") {
+  // Duplicate email: tell the person (owner accepted that this reveals existing applicants),
+  // and note the repeat attempt for the admin.
+  if (error?.code === "23505") {
+    const { data: m } = await admin.from("members").select("id,status,admin_note").eq("email", email).maybeSingle();
+    if (m) {
+      const stamp = new Date().toISOString().slice(0, 16).replace("T", " ");
+      await admin.from("members")
+        .update({ admin_note: [m.admin_note, `A încercat să aplice din nou (${stamp} UTC)`].filter(Boolean).join(" · ") })
+        .eq("id", m.id);
+    }
+    return json(req, { error: "already_registered", status: m?.status ?? "pending" }, 409);
+  }
+  if (error) {
     console.error("apply insert failed", error);
     return json(req, { error: "server" }, 500);
   }

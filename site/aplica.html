@@ -199,6 +199,14 @@
       });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) { f.hidden = true; $("done").hidden = false; scrollTo(0, 0); return; }
+      if (j.error === "already_registered") {
+        send.disabled = false; send.textContent = "Trimite aplicația";
+        return show("err", j.status === "approved"
+          ? 'Ești deja membru Offline cu acest email. <a href="rezerva.html">Intră în cont și rezervă</a>.'
+          : j.status === "pending"
+          ? "Avem deja o aplicație cu acest email și e în analiză. Îți scriem în cel mult 48 de ore."
+          : "Există deja o aplicație cu acest email. Dacă e o greșeală, scrie-ne.");
+      }
       show("err", j.error === "captcha" ? "Verificarea anti-spam a eșuat. Încearcă din nou." + (j.codes?.length ? " (" + esc(j.codes.join(", ")) + ")" : "") :
                   j.error === "invalid" ? "Verifică datele de la primul pas." : "Ceva n-a mers. Încearcă din nou în câteva minute.");
     } catch {
