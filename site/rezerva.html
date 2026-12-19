@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezervă | Offline București</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/nav.css">
+<script src="js/nav.js" defer></script>
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<!-- Meniul comun (css/nav.css, js/nav.js) -->
+    <header class="site-nav" id="siteNav">
+        <a href="index.html" class="site-nav__logo" aria-label="Offline">Offline<span>.</span></a>
+        <button type="button" class="site-nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Deschide meniul"><span></span><span></span><span></span></button>
+        <nav class="site-nav__menu" id="navMenu" aria-label="Meniu principal">
+            <a href="index.html" data-ro="Acasă" data-en="Home">Acasă</a>
+            <a href="index.html#cine-suntem" data-ro="Despre noi" data-en="About us">Despre noi</a>
+            <a href="calendar.html" data-ro="Calendar" data-en="Calendar">Calendar</a>
+            <a href="galerie.html" data-ro="Galerie" data-en="Gallery">Galerie</a>
+            <a href="faq.html" data-ro="FAQ" data-en="FAQ">FAQ</a>
+            <a href="feedback.html" data-ro="Feedback" data-en="Feedback">Feedback</a>
+            <a href="nye.html" class="site-nav__nye" data-until="2027-01-01T00:00:00+02:00" data-ro="Revelion" data-en="New Year's Eve">Revelion</a>
+            <button type="button" class="site-nav__lang" id="langToggle">EN</button>
+            <a href="inscriere.html" class="site-nav__cta" data-ro="Înscrie-te" data-en="Sign up">Înscrie-te</a>
+        </nav>
+    </header>
+<main>
+  <div id="flash" role="status" aria-live="polite"></div>
+  <p style="text-align:right;margin:0"><a href="#" id="logout" hidden>Ieși din cont</a></p>
+
+  <section id="login" hidden>
+    <h1>Rezervă-ți locul <span>Offline</span></h1>
+    <p class="lead">Pentru membrii aprobați. Îți trimitem pe email un link de conectare, fără parolă.</p>
+    <form id="lf" novalidate>
+      <fieldset><label class="lbl" for="lemail">Email</label><input id="lemail" type="email" autocomplete="email" required></fieldset>
+      <button class="btn" type="submit" style="width:100%">Trimite-mi linkul</button>
+    </form>
+    <p class="small" style="margin-top:18px">Nu ești membru încă? <a href="aplica.html">Aplică aici</a>.</p>
+  </section>
+
+  <section id="app" hidden>
+    <h1>Alege seara ta</h1>
+    <p class="lead">Locurile se țin echilibrat. Locul e rezervat 30 de minute cât plătești.</p>
+    <div id="events" style="display:flex;flex-direction:column;gap:12px"></div>
+    <div id="mine"></div>
+  </section>
+</main>
+
+<script>
+{
+  const cfg = window.OFFLINE;
+  const sb = supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const flash = (cls, text) => { $("flash").innerHTML = `<div class="msg ${cls}">${esc(text)}</div>`; };
+  const lei = (bani) => (bani / 100).toLocaleString("ro-RO") + " lei";
+  const when = (iso) => new Date(iso).toLocaleString("ro-RO", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bucharest" });
+  const ERR = {
+    sold_out: "Nu mai sunt locuri pentru tine la acest eveniment.",
+    already_booked: "Ai deja loc plătit la acest eveniment.",
+    member_not_approved: "Contul tău nu e încă aprobat. Îți scriem pe email după analiză.",
+    event_closed: "Rezervările pentru acest eveniment s-au închis.",
+    login_required: "Conectează-te din nou.",
+  };
+
+  const q = new URLSearchParams(location.search);
+  if (q.get("ok")) flash("ok", "Plata a fost primită. Confirmarea vine pe email în câteva minute.");
+  if (q.get("cancel")) flash("err", "Plata a fost anulată. Locul rămâne rezervat încă puțin, poți reîncerca.");
+
+  $("lf").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("lemail").value.trim();
+    if (!email) return;
+    await sb.auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + location.pathname } });
+    // Same answer whether or not the address is a member.
+    flash("ok", "Dacă ești membru aprobat, ai primit un link pe email. Deschide-l pe acest dispozitiv.");
+  });
+
+  $("logout").addEventListener("click", async (e) => { e.preventDefault(); await sb.auth.signOut(); render(null); });
+
+  async function book(eventId, btn) {
+    btn.disabled = true; btn.textContent = "Se pregătește plata…";
+    const { data: { session } } = await sb.auth.getSession();
+    try {
+      const r = await fetch(cfg.fn("book"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: cfg.supabaseAnonKey, Authorization: `Bearer ${session?.access_token}` },
+        body: JSON.stringify({ event_id: eventId }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (j.url) { location.href = j.url; return; }
+      flash("err", ERR[j.error] ?? "Ceva n-a mers. Încearcă din nou.");
+    } catch { flash("err", "Nu ne-am putut conecta. Încearcă din nou."); }
+    btn.disabled = false; btn.textContent = "Rezervă și plătește";
+  }
+
+  async function render(session) {
+    $("login").hidden = !!session; $("app").hidden = !session; $("logout").hidden = !session;
+    if (!session) return;
+
+    const { data: evs, error } = await sb.from("event_availability").select("*").order("starts_at");
+    if (error) { flash("err", "Nu am putut încărca evenimentele."); return; }
+    $("events").innerHTML = evs.length ? evs.map((e) => {
+      const full = e.left_f <= 0 && e.left_m <= 0;
+      return `<div class="card">
+        <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div><div style="font-weight:700;font-size:18px">${esc(e.title_ro)}</div>
+          <div class="small" style="margin-top:2px">${esc(when(e.starts_at))}${e.venue ? " · " + esc(e.venue) : ""}</div></div>
+          <div style="font-weight:700;white-space:nowrap">${esc(lei(e.price_bani))}</div>
+        </div>
+        <div class="small" style="margin:10px 0 14px;color:var(--pink2)">${full ? "Complet" : `${Math.max(e.left_f,0)} locuri femei · ${Math.max(e.left_m,0)} locuri bărbați`}</div>
+        <button class="btn sm" data-ev="${esc(e.id)}" ${full ? "disabled" : ""}>Rezervă și plătește</button>
+      </div>`;
+    }).join("") : `<p class="lead">Nu sunt evenimente deschise acum. Revino curând.</p>`;
+    $("events").querySelectorAll("button[data-ev]").forEach((b) => b.addEventListener("click", () => book(b.dataset.ev, b)));
+
+    const { data: mine } = await sb.from("bookings").select("status, events(title_ro, starts_at)").order("created_at", { ascending: false });
+    const paid = (mine ?? []).filter((b) => b.status === "paid");
+    $("mine").innerHTML = paid.length ? `<h2>Rezervările tale</h2>` + paid.map((b) =>
+      `<div class="card" style="margin-bottom:10px">${esc(b.events?.title_ro)} <span class="small">· ${esc(when(b.events?.starts_at))}</span> <span class="pill on">Plătit</span></div>`).join("") : "";
+  }
+
+  // Defer: Supabase advises against awaiting its calls inside this callback.
+  sb.auth.onAuthStateChange((_e, session) => setTimeout(() => render(session), 0));
+}
+</script>
+</body>
+</html>

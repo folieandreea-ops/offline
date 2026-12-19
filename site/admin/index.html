@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Admin | Offline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../css/app.css">
+<script src="../js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Offline<b>.</b> <span style="font-weight:500;color:#8a8a8a;font-size:15px">admin</span></a>
+  <nav id="tabs" hidden><a href="#" data-tab="apps">Aplicații</a><a href="#" data-tab="events">Evenimente</a><a href="#" id="logout">Ieși</a></nav>
+</header>
+<main class="wide">
+  <div id="flash" role="status" aria-live="polite"></div>
+
+  <section id="login" hidden style="max-width:460px">
+    <h1>Admin</h1>
+    <p class="lead">Acces doar pentru conturile autorizate.</p>
+    <button class="btn" id="google" type="button" style="gap:10px">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg>
+      Conectează-te cu Google</button>
+  </section>
+
+  <section id="apps" hidden>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+      <div><h1 id="appsTitle">Aplicații</h1><p class="lead" id="appsSub"></p></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select id="stFilter" style="width:auto"><option value="pending">În analiză</option><option value="approved">Aprobați</option><option value="rejected">Respinși</option><option value="">Toți</option></select>
+        <button class="btn ghost sm" id="csvMembers" type="button">Export CSV</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+      <div class="scroll" style="flex:999 1 560px"><table><thead><tr><th>Nume</th><th>Gen</th><th>Vârstă</th><th>Primit</th><th>Status</th><th></th></tr></thead><tbody id="appsBody"></tbody></table></div>
+      <aside class="card" id="detail" style="flex:1 1 300px"><p class="small">Alege o persoană ca să vezi profilul.</p></aside>
+    </div>
+  </section>
+
+  <section id="events" hidden>
+    <h1>Evenimente</h1>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+      <div style="flex:999 1 560px">
+        <select id="evPick" aria-label="Eveniment" style="margin-bottom:14px"></select>
+        <p class="lead" id="evSum"></p>
+        <div class="scroll"><table><thead><tr><th>Participant</th><th>Gen</th><th>Telefon</th><th>Plată</th><th>Foto</th><th>Check-in</th></tr></thead><tbody id="bkBody"></tbody></table></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn ghost sm" id="csvBookings" type="button">Export CSV</button><button class="btn ghost sm" id="toggleOpen" type="button"></button></div>
+      </div>
+      <form class="card" id="evForm" style="flex:1 1 300px">
+        <h2 style="margin-top:0">Eveniment nou</h2>
+        <fieldset><label class="lbl" for="e_title">Titlu</label><input id="e_title" type="text" required></fieldset>
+        <fieldset><label class="lbl" for="e_slug">Cod scurt (ex. speed-dating-10-ian)</label><input id="e_slug" type="text" required pattern="[a-z0-9-]+"></fieldset>
+        <fieldset><label class="lbl" for="e_when">Data și ora</label><input id="e_when" type="datetime-local" required></fieldset>
+        <fieldset><label class="lbl" for="e_venue">Locație</label><input id="e_venue" type="text"></fieldset>
+        <fieldset><label class="lbl" for="e_price">Preț (lei)</label><input id="e_price" type="number" min="0" step="1" required></fieldset>
+        <div style="display:flex;gap:10px"><fieldset style="flex:1"><label class="lbl" for="e_f">Locuri femei</label><input id="e_f" type="number" min="0" required></fieldset>
+        <fieldset style="flex:1"><label class="lbl" for="e_m">Locuri bărbați</label><input id="e_m" type="number" min="0" required></fieldset></div>
+        <label class="ck"><input type="checkbox" id="e_open">Deschide rezervările acum</label>
+        <button class="btn" type="submit" style="width:100%">Salvează</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+  const cfg = window.OFFLINE;
+  const sb = supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const flash = (cls, t) => { $("flash").innerHTML = t ? `<div class="msg ${cls}">${esc(t)}</div>` : ""; };
+  const date = (iso) => iso ? new Date(iso).toLocaleString("ro-RO", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Bucharest" }) : "";
+  const G = { f: "F", m: "M", undisclosed: "–" };
+  const ST = { pending: "În analiză", approved: "Aprobat", rejected: "Respins", banned: "Blocat" };
+  const PAY = { awaiting_payment: "În curs", paid: "Plătit", cancelled: "Anulat", expired: "Expirat", refunded: "Rambursat" };
+  const LABELS = { industry: "Domeniu", pace: "Ritm", weekends: "Weekend", motivation: "Motivație", outlook: "Perspectivă", values: "Contează în relație", flags: "Red/green flags", appreciate: "Apreciază", want_to_meet: "Vrea să cunoască", event_types: "Tipuri de evenimente", why_come: "Ce l-ar motiva", age_range_wanted: "Vârsta dorită", seating_notes: "Ce ar trebui să știm" };
+  let members = [], events = [], bookings = [], tab = "apps";
+
+  function download(name, rows) {
+    const csv = rows.map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" }));
+    a.download = name; a.click();
+  }
+
+  // ---- Applications
+  async function loadApps() {
+    let q = sb.from("members").select("*").order("created_at", { ascending: false });
+    if ($("stFilter").value) q = q.eq("status", $("stFilter").value);
+    const { data, error } = await q;
+    if (error) return flash("err", error.message);
+    members = data;
+    const { data: appr } = await sb.from("members").select("gender").eq("status", "approved");
+    const c = (g) => (appr ?? []).filter((m) => m.gender === g).length;
+    $("appsSub").textContent = `Membri aprobați: ${c("f")} femei, ${c("m")} bărbați, ${c("undisclosed")} nespecificat`;
+    $("appsTitle").textContent = $("stFilter").value === "pending" ? `${data.length} aplicații de analizat` : "Aplicații";
+    $("appsBody").innerHTML = data.map((m, i) => `<tr>
+      <td><button class="btn ghost sm" data-open="${i}" style="border:0;padding:0;min-height:0;font-weight:600">${esc(m.full_name)}</button><div class="small">${esc(m.email)}</div></td>
+      <td>${G[m.gender]}</td><td>${esc(m.age_band)}</td><td class="small">${date(m.created_at)}</td>
+      <td><span class="pill ${m.status === "approved" ? "on" : ""}">${ST[m.status]}</span></td>
+      <td style="white-space:nowrap">${m.status === "pending" ? `<button class="btn sm" data-ok="${i}">Aprobă</button> <button class="btn ghost sm" data-no="${i}">Respinge</button>` : ""}</td></tr>`).join("")
+      || `<tr><td colspan="6" class="small">Nimic aici.</td></tr>`;
+  }
+
+  function showDetail(m) {
+    const a = m.answers ?? {};
+    $("detail").innerHTML = `<div class="small">Profil</div><div style="font-size:22px;font-weight:700">${esc(m.full_name)}</div>
+      <div class="small" style="margin-bottom:10px">${G[m.gender]} · ${esc(m.age_band)} · ${esc(m.city)} · ${esc(m.phone)}</div>
+      ${Object.entries(LABELS).filter(([k]) => a[k] && String(a[k]).length).map(([k, l]) =>
+        `<div style="border-top:1px solid #1f1f1f;padding:9px 0"><div class="small">${l}</div><div style="font-size:14px">${esc(Array.isArray(a[k]) ? a[k].join(", ") : a[k])}</div></div>`).join("")}
+      <div style="border-top:1px solid #1f1f1f;padding:9px 0" class="small">Foto: ${m.photo_consent ? "da" : "NU"} · Marketing: ${m.marketing_opt_in ? "da" : "nu"} · Consimțământ ${date(m.consent_at)}</div>`;
+  }
+
+  async function review(m, decision) {
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(cfg.fn("review"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: cfg.supabaseAnonKey, Authorization: `Bearer ${session.access_token}` },
+      body: JSON.stringify({ member_id: m.id, decision }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) return flash("err", "Nu s-a salvat: " + (j.error ?? r.status));
+    flash("ok", decision === "approve" ? (j.email_sent ? `${m.full_name} aprobat(ă); linkul de rezervare a plecat pe email.` : `${m.full_name} aprobat(ă), dar emailul n-a plecat: ${j.email_error ?? ""}`) : `${m.full_name} respins(ă).`);
+    loadApps();
+  }
+
+  $("appsBody").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.open) showDetail(members[b.dataset.open]);
+    if (b.dataset.ok) review(members[b.dataset.ok], "approve");
+    if (b.dataset.no) review(members[b.dataset.no], "reject");
+  });
+  $("stFilter").addEventListener("change", loadApps);
+  $("csvMembers").addEventListener("click", () => download("membri.csv",
+    [["nume","email","telefon","gen","varsta","oras","status","foto","marketing","primit"],
+     ...members.map((m) => [m.full_name, m.email, m.phone, m.gender, m.age_band, m.city, m.status, m.photo_consent, m.marketing_opt_in, m.created_at])]));
+
+  // ---- Events
+  async function loadEvents() {
+    const { data, error } = await sb.from("events").select("*").order("starts_at", { ascending: false });
+    if (error) return flash("err", error.message);
+    events = data;
+    const keep = $("evPick").value;
+    $("evPick").innerHTML = data.map((e) => `<option value="${esc(e.id)}">${esc(date(e.starts_at))} · ${esc(e.title_ro)}${e.booking_open ? "" : " (închis)"}</option>`).join("");
+    if (keep && data.some((e) => e.id === keep)) $("evPick").value = keep;
+    loadBookings();
+  }
+
+  async function loadBookings() {
+    const ev = events.find((e) => e.id === $("evPick").value);
+    if (!ev) { $("evSum").textContent = "Niciun eveniment încă. Creează unul în dreapta."; $("bkBody").innerHTML = ""; $("toggleOpen").hidden = true; return; }
+    const { data } = await sb.from("bookings").select("id,status,checked_in_at,amount_bani,members(full_name,gender,phone,photo_consent)").eq("event_id", ev.id).order("created_at");
+    bookings = data ?? [];
+    const paid = bookings.filter((b) => b.status === "paid");
+    const n = (g) => paid.filter((b) => b.members?.gender === g).length;
+    $("evSum").textContent = `Plătite: ${n("f")}/${ev.cap_f} femei, ${n("m")}/${ev.cap_m} bărbați${n("undisclosed") ? `, ${n("undisclosed")} nespecificat` : ""} · Încasat ${(paid.reduce((s, b) => s + b.amount_bani, 0) / 100).toLocaleString("ro-RO")} lei`;
+    $("bkBody").innerHTML = bookings.filter((b) => b.status !== "expired").map((b, i) => `<tr>
+      <td style="font-weight:600">${esc(b.members?.full_name)}</td><td>${G[b.members?.gender] ?? ""}</td><td class="small">${esc(b.members?.phone)}</td>
+      <td><span class="pill ${b.status === "paid" ? "on" : ""}">${PAY[b.status]}</span></td>
+      <td style="color:${b.members?.photo_consent ? "#8a8a8a" : "#ffb347"}">${b.members?.photo_consent ? "OK" : "Fără poze"}</td>
+      <td>${b.status === "paid" ? `<button class="btn sm ${b.checked_in_at ? "" : "ghost"}" data-ci="${esc(b.id)}" data-on="${b.checked_in_at ? 1 : 0}">${b.checked_in_at ? "Prezent" : "Check-in"}</button>` : ""}</td></tr>`).join("")
+      || `<tr><td colspan="6" class="small">Nicio rezervare încă.</td></tr>`;
+    $("toggleOpen").hidden = false;
+    $("toggleOpen").textContent = ev.booking_open ? "Închide rezervările" : "Deschide rezervările";
+  }
+
+  $("evPick").addEventListener("change", loadBookings);
+  $("bkBody").addEventListener("click", async (e) => {
+    const b = e.target.closest("button[data-ci]"); if (!b) return;
+    await sb.from("bookings").update({ checked_in_at: b.dataset.on === "1" ? null : new Date().toISOString() }).eq("id", b.dataset.ci);
+    loadBookings();
+  });
+  $("toggleOpen").addEventListener("click", async () => {
+    const ev = events.find((e) => e.id === $("evPick").value);
+    await sb.from("events").update({ booking_open: !ev.booking_open }).eq("id", ev.id);
+    loadEvents();
+  });
+  $("csvBookings").addEventListener("click", () => download("participanti.csv",
+    [["nume","gen","telefon","plata","foto","checkin"], ...bookings.map((b) => [b.members?.full_name, b.members?.gender, b.members?.phone, b.status, b.members?.photo_consent, b.checked_in_at])]));
+
+  $("evForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const { error } = await sb.from("events").insert({
+      title_ro: $("e_title").value.trim(), slug: $("e_slug").value.trim(),
+      starts_at: new Date($("e_when").value).toISOString(), venue: $("e_venue").value.trim() || null,
+      price_bani: Math.round(Number($("e_price").value) * 100),
+      cap_f: Number($("e_f").value), cap_m: Number($("e_m").value), booking_open: $("e_open").checked,
+    });
+    if (error) return flash("err", error.code === "23505" ? "Codul scurt există deja." : error.message);
+    flash("ok", "Eveniment salvat."); e.target.reset(); loadEvents();
+  });
+
+  // ---- Shell
+  function show(t) {
+    tab = t; $("apps").hidden = t !== "apps"; $("events").hidden = t !== "events";
+    document.querySelectorAll("#tabs a[data-tab]").forEach((a) => a.style.color = a.dataset.tab === t ? "#fff" : "");
+    t === "apps" ? loadApps() : loadEvents();
+  }
+  $("tabs").addEventListener("click", async (e) => {
+    const a = e.target.closest("a"); if (!a) return; e.preventDefault();
+    if (a.id === "logout") { await sb.auth.signOut(); return; }
+    flash(); show(a.dataset.tab);
+  });
+  $("google").addEventListener("click", () =>
+    sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.href.split("#")[0].split("?")[0], queryParams: { prompt: "select_account" } } }));
+
+  async function boot(session) {
+    $("login").hidden = !!session; $("tabs").hidden = !session;
+    if (!session) { $("apps").hidden = $("events").hidden = true; return; }
+    // The real gate is RLS (is_admin() in the database); this only picks what to show.
+    const { data: ok } = await sb.rpc("is_admin");
+    if (!ok) {
+      flash("err", `${session.user.email} nu are acces de admin.`);
+      $("tabs").hidden = true; $("apps").hidden = $("events").hidden = true;
+      await sb.auth.signOut({ scope: "local" });
+      $("login").hidden = false;
+      return;
+    }
+    show(tab);
+  }
+  sb.auth.onAuthStateChange((_e, s) => setTimeout(() => boot(s), 0));
+}
+</script>
+</body>
+</html>

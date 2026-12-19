@@ -1,0 +1,17 @@
+# Supabase CLI config (project ref is set with `supabase link`, not here).
+project_id = "offline"
+
+# Public endpoints: no Supabase JWT. apply is protected by hCaptcha + honeypot,
+# stripe-webhook by Stripe's signature.
+[functions.apply]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+# Logged-in endpoints: the function checks the user itself.
+[functions.review]
+verify_jwt = true
+
+[functions.book]
+verify_jwt = true

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devino membru | Offline București</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/nav.css">
+<script src="js/nav.js" defer></script>
+<script src="js/config.js"></script>
+</head>
+<body>
+<!-- Meniul comun (css/nav.css, js/nav.js) -->
+    <header class="site-nav" id="siteNav">
+        <a href="index.html" class="site-nav__logo" aria-label="Offline">Offline<span>.</span></a>
+        <button type="button" class="site-nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Deschide meniul"><span></span><span></span><span></span></button>
+        <nav class="site-nav__menu" id="navMenu" aria-label="Meniu principal">
+            <a href="index.html" data-ro="Acasă" data-en="Home">Acasă</a>
+            <a href="index.html#cine-suntem" data-ro="Despre noi" data-en="About us">Despre noi</a>
+            <a href="calendar.html" data-ro="Calendar" data-en="Calendar">Calendar</a>
+            <a href="galerie.html" data-ro="Galerie" data-en="Gallery">Galerie</a>
+            <a href="faq.html" data-ro="FAQ" data-en="FAQ">FAQ</a>
+            <a href="feedback.html" data-ro="Feedback" data-en="Feedback">Feedback</a>
+            <a href="nye.html" class="site-nav__nye" data-until="2027-01-01T00:00:00+02:00" data-ro="Revelion" data-en="New Year's Eve">Revelion</a>
+            <button type="button" class="site-nav__lang" id="langToggle">EN</button>
+            <a href="inscriere.html" class="site-nav__cta" data-ro="Înscrie-te" data-en="Sign up">Înscrie-te</a>
+        </nav>
+    </header>
+<main>
+  <h1>Devino membru <span>Offline</span></h1>
+  <p class="lead">Completezi o singură dată. Citim fiecare aplicație ca să păstrăm un mediu sigur, echilibrat și orientat spre conexiuni autentice. După aprobare rezervi orice eveniment în câteva secunde.</p>
+
+  <form id="f" novalidate>
+    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <h2>Despre tine</h2>
+    <fieldset><label class="lbl req" for="full_name">Nume complet / cum dorești să fii apelat(ă) la eveniment</label><input id="full_name" name="full_name" type="text" autocomplete="name" required></fieldset>
+    <fieldset><label class="lbl" for="city">În ce oraș locuiești?</label><input id="city" name="city" type="text" autocomplete="address-level2"></fieldset>
+    <fieldset><label class="lbl req" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></fieldset>
+    <fieldset><label class="lbl req" for="phone">Telefon (WhatsApp)</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="07xx xxx xxx" required>
+      <p class="small">Folosit exclusiv pentru validarea locului și coordonarea logistică.</p></fieldset>
+    <fieldset><legend class="req">Gen</legend><div class="chips" id="gender"></div>
+      <p class="small">Îl folosim doar ca să păstrăm echilibrul numeric la fiecare eveniment.</p></fieldset>
+    <fieldset><legend class="req">Intervalul de vârstă</legend><div class="chips" id="age_band"></div></fieldset>
+
+    <h2>Stilul tău de viață</h2>
+    <fieldset><legend>Domeniul principal de activitate</legend><div class="chips col" id="industry"></div></fieldset>
+    <fieldset><legend>Care este stilul tău de viață și ritmul cotidian?</legend><div class="chips col" id="pace"></div></fieldset>
+    <fieldset><legend>Cum îți petreci de obicei timpul liber sau weekendurile?</legend><div class="chips" id="weekends"></div></fieldset>
+
+    <h2>Ce cauți</h2>
+    <fieldset><legend>Ce te-a motivat să te înscrii?</legend><div class="chips" id="motivation"></div></fieldset>
+    <fieldset><legend>Care este perspectiva ta principală în acest moment?</legend><div class="chips col" id="outlook"></div></fieldset>
+    <fieldset><legend>Ce contează cel mai mult pentru tine într-o relație?</legend><div class="chips" id="values"></div></fieldset>
+    <fieldset><label class="lbl" for="flags">Red flags / Green flags</label><textarea id="flags" name="flags"></textarea></fieldset>
+    <fieldset><legend>Ce apreciezi cel mai mult la oamenii din jurul tău?</legend><div class="chips" id="appreciate"></div></fieldset>
+    <fieldset><label class="lbl" for="want_to_meet">Ce fel de oameni îți dorești să întâlnești la evenimentele Offline?</label><textarea id="want_to_meet" name="want_to_meet"></textarea></fieldset>
+    <fieldset><legend>La ce tip de evenimente ai veni?</legend><div class="chips" id="event_types"></div></fieldset>
+    <fieldset><label class="lbl" for="why_come">Ce te-ar motiva să participi la un eveniment Offline?</label><textarea id="why_come" name="why_come"></textarea></fieldset>
+    <fieldset><label class="lbl" for="age_range_wanted">Intervalul de vârstă în care ai fi deschis(ă) să cunoști pe cineva</label><input id="age_range_wanted" name="age_range_wanted" type="text" placeholder="ex. 28–38"></fieldset>
+    <fieldset><label class="lbl" for="seating_notes">Ce ar trebui să știm despre tine ca să te punem la aceeași masă cu oamenii potriviți?</label><textarea id="seating_notes" name="seating_notes"></textarea></fieldset>
+
+    <h2>Reguli și acorduri</h2>
+    <label class="ck"><input type="checkbox" id="r1" class="rule">Înțeleg că Offline este un spațiu sigur. Voi manifesta politețe, empatie și respect față de toți participanții.</label>
+    <label class="ck"><input type="checkbox" id="r2" class="rule">Pe durata evenimentului îmi păstrez telefonul în geantă sau buzunar, pe silențios.</label>
+    <label class="ck"><input type="checkbox" id="r3" class="rule">Locurile sunt limitate pentru echilibru; anunț din timp dacă nu pot ajunge.</label>
+    <fieldset style="margin-top:18px"><legend class="req">Acord foto/video: la evenimente se fac fotografii pentru canalele oficiale Offline.</legend>
+      <div class="chips"><label class="ch"><input type="radio" name="photo" value="yes">Sunt de acord</label><label class="ch"><input type="radio" name="photo" value="no">Nu sunt de acord</label></div></fieldset>
+    <label class="ck"><input type="checkbox" id="is_adult">Am cel puțin 18 ani.</label>
+    <label class="ck"><input type="checkbox" id="privacy"><span>Am citit <a href="confidentialitate.html" target="_blank">Politica de confidențialitate</a> și <a href="terms.html" target="_blank">Termenii și condițiile</a>.</span></label>
+    <label class="ck"><input type="checkbox" id="marketing">Vreau să primesc pe email anunțuri despre evenimente noi (opțional, te poți dezabona oricând).</label>
+
+    <div class="h-captcha" id="captcha" style="margin:18px 0"></div>
+    <div id="out" role="status" aria-live="polite"></div>
+    <button class="btn" id="send" type="submit" style="width:100%">Trimite aplicația</button>
+  </form>
+
+  <div id="done" hidden class="card" style="text-align:center;padding:40px 22px">
+    <h2 style="margin-top:0">Aplicația ta e în analiză</h2>
+    <p class="lead" style="margin:0">Îți scriem pe email în cel mult 48 de ore. După aprobare primești un link cu care rezervi orice eveniment.</p>
+  </div>
+</main>
+
+<script>
+{
+  const O = {
+    gender: [["f","Femeie"],["m","Bărbat"],["undisclosed","Prefer să nu spun"]],
+    age_band: [["20-26","20–26 ani"],["27-34","27–34 ani"],["35-42","35–42 ani"],["43+","43+ ani"]],
+    industry: ["Tech / IT / Inginerie","Business / Management / Antreprenoriat / Finanțe","Creative / Arte / Media / Marketing","Medical / Legal / Consultanță","Educație / Cercetare / ONG"],
+    pace: ["Foarte dinamic / Orientat spre carieră și proiecte personale","Echilibrat (muncă, hobby-uri, timp liber dedicat dezvoltării personale)","Creativ / Independent / Flexibil"],
+    weekends: ["Sport, fitness, activități în aer liber","Artă, teatru, lectură, evenimente culturale","Socializare în grupuri restrânse, cafenele, board games","Călătorii, explorare urbană sau natură"],
+    motivation: ["Dating","Să cunosc oameni noi","Prietenii / Socializare","Experiențe și activități","Nu știu exact, dar vreau să ies din rutină","Sunt deschis(ă) la orice"],
+    outlook: ["Sunt în căutarea unei relații de cuplu stabile și autentice.","Îmi doresc să îmi extind cercul de prieteni și să cunosc oameni faini în București.","Sunt deschis(ă) la orice formă de conexiune umană sinceră, fără presiunea unui rezultat fix."],
+    values: ["Comunicarea","Încrederea","Umorul","Atracția și chimia","Maturitatea emoțională","Afecțiunea","Stabilitatea","Independența","Ambiția","Valorile comune","Spontaneitatea","Loialitatea"],
+    appreciate: ["Umorul","Inteligența","Bunătatea","Ambiția","Sinceritatea","Energia bună","Maturitatea","Curiozitatea","Spontaneitatea","Empatia","Încrederea în sine","Autenticitatea"],
+    event_types: ["Dating","Cină în grup","Drinks & socializare","Speed dating","Game night","Party","Activități / experiențe","Excursii / day trips","Evenimente pentru expați","Evenimente tematice"],
+  };
+  const single = new Set(["gender","age_band","industry","pace","outlook"]);
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  for (const [k, list] of Object.entries(O)) {
+    const type = single.has(k) ? "radio" : "checkbox";
+    document.getElementById(k).innerHTML = list.map((o) => {
+      const [v, l] = Array.isArray(o) ? o : [o, o];
+      return `<label class="ch"><input type="${type}" name="${k}" value="${esc(v)}">${esc(l)}</label>`;
+    }).join("");
+  }
+
+  const f = document.getElementById("f"), out = document.getElementById("out"), send = document.getElementById("send");
+  const val = (n) => f.querySelector(`[name="${n}"]:checked`)?.value ?? "";
+  const vals = (n) => [...f.querySelectorAll(`[name="${n}"]:checked`)].map((i) => i.value);
+  const txt = (id) => document.getElementById(id).value.trim();
+  const show = (cls, html) => { out.innerHTML = `<div class="msg ${cls}">${html}</div>`; };
+
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const missing = [];
+    if (!txt("full_name")) missing.push("nume");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(txt("email"))) missing.push("email");
+    if (txt("phone").replace(/\D/g, "").length < 9) missing.push("telefon");
+    if (!val("gender")) missing.push("gen");
+    if (!val("age_band")) missing.push("vârstă");
+    if ([...f.querySelectorAll(".rule")].some((c) => !c.checked)) missing.push("cele 3 reguli");
+    if (!val("photo")) missing.push("acord foto");
+    if (!document.getElementById("is_adult").checked) missing.push("18+");
+    if (!document.getElementById("privacy").checked) missing.push("politica de confidențialitate");
+    const captcha = window.hcaptcha?.getResponse() ?? "";
+    if (!captcha && window.OFFLINE.hcaptchaSiteKey.indexOf("REPLACE") !== 0) missing.push("verificarea anti-spam");
+    if (missing.length) return show("err", "Mai completează: " + esc(missing.join(", ")) + ".");
+
+    send.disabled = true; send.textContent = "Se trimite…";
+    const body = {
+      website: f.website.value,
+      captcha,
+      full_name: txt("full_name"), city: txt("city"), email: txt("email"), phone: txt("phone"),
+      gender: val("gender"), age_band: val("age_band"),
+      rules: true, is_adult: true, privacy: true,
+      photo_consent: val("photo") === "yes",
+      marketing: document.getElementById("marketing").checked,
+      answers: {
+        industry: val("industry"), pace: val("pace"), weekends: vals("weekends"),
+        motivation: vals("motivation"), outlook: val("outlook"), values: vals("values"),
+        flags: txt("flags"), appreciate: vals("appreciate"), want_to_meet: txt("want_to_meet"),
+        event_types: vals("event_types"), why_come: txt("why_come"),
+        age_range_wanted: txt("age_range_wanted"), seating_notes: txt("seating_notes"),
+      },
+    };
+    try {
+      const r = await fetch(window.OFFLINE.fn("apply"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: window.OFFLINE.supabaseAnonKey },
+        body: JSON.stringify(body),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { f.hidden = true; document.getElementById("done").hidden = false; scrollTo(0, 0); return; }
+      show("err", j.error === "captcha" ? "Verificarea anti-spam a eșuat. Încearcă din nou." :
+                  j.error === "invalid" ? "Verifică câmpurile marcate cu *." : "Ceva n-a mers. Încearcă din nou în câteva minute.");
+    } catch {
+      show("err", "Nu ne-am putut conecta. Verifică internetul și încearcă din nou.");
+    }
+    window.hcaptcha?.reset();
+    send.disabled = false; send.textContent = "Trimite aplicația";
+  });
+
+  // hCaptcha loads only once a site key is configured.
+  const cap = document.getElementById("captcha");
+  if (window.OFFLINE.hcaptchaSiteKey.indexOf("REPLACE") === 0) cap.hidden = true;
+  else {
+    window.hcOnload = () => window.hcaptcha.render("captcha", { sitekey: window.OFFLINE.hcaptchaSiteKey, theme: "dark" });
+    const s = document.createElement("script");
+    s.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=hcOnload&hl=ro";
+    s.async = true;
+    document.head.appendChild(s);
+  }
+}
+</script>
+</body>
+</html>
