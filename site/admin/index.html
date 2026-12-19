@@ -14,7 +14,7 @@
 <body>
 <header class="top">
   <a class="logo" href="../index.html">Offline<b>.</b> <span style="font-weight:500;color:#8a8a8a;font-size:15px">admin</span></a>
-  <nav id="tabs" hidden><a href="#" data-tab="apps">Aplicații</a><a href="#" data-tab="events">Evenimente</a><a href="#" data-tab="fb">Feedback</a><a href="#" id="logout">Ieși</a></nav>
+  <nav id="tabs" hidden><a href="#" data-tab="apps">Aplicații</a><a href="#" data-tab="events">Evenimente</a><a href="#" data-tab="fb">Feedback</a><a href="#" data-tab="hist">Istoric</a><a href="#" id="logout">Ieși</a></nav>
 </header>
 <main class="wide">
   <div id="flash" role="status" aria-live="polite"></div>
@@ -70,6 +70,13 @@
       <button class="btn ghost sm" id="csvFb" type="button">Export CSV</button>
     </div>
     <div id="fbList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px"></div>
+  </section>
+  <section id="hist" hidden>
+    <h1>Istoric Microsoft Forms</h1>
+    <p class="lead">Răspunsuri importate din formularele vechi. Aplicațiile vechi sunt în tabul Aplicații, marcate „istoric MS Forms”.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px"><select id="histForm" style="width:auto"></select><button class="btn ghost sm" id="csvHist" type="button">Export CSV</button></div>
+    <p class="small" id="histSum"></p>
+    <div class="scroll"><table><thead id="histHead"></thead><tbody id="histBody"></tbody></table></div>
   </section>
 </main>
 
@@ -220,11 +227,32 @@
   $("csvFb").addEventListener("click", () => download("feedback.csv",
     [["data","eveniment","nota",...Object.values(FBL),"sursa"], ...fbRows.map((r) => [r.created_at, r.event_label, r.rating, ...Object.keys(FBL).map((k) => r.answers?.[k]), r.source])]));
 
+  // ---- Legacy MS Forms
+  let hist = [];
+  const FORMS = { "revelion-2026": "Revelion Până Mâine Bar", "feedback": "Feedback (vechi)" };
+  async function loadHist() {
+    const { data, error } = await sb.from("legacy_responses").select("*").order("submitted_at", { ascending: false });
+    if (error) return flash("err", error.message);
+    const forms = [...new Set(data.map((r) => r.form))];
+    const keep = $("histForm").value;
+    $("histForm").innerHTML = forms.map((f) => `<option value="${esc(f)}">${esc(FORMS[f] || f)}</option>`).join("") || `<option value="">Nimic importat</option>`;
+    if (forms.includes(keep)) $("histForm").value = keep;
+    hist = data.filter((r) => r.form === $("histForm").value);
+    const cols = [...new Set(hist.flatMap((r) => Object.keys(r.data || {})))].filter((k) => !/^(Nume|Adres|Număr)/.test(k));
+    $("histSum").textContent = `${hist.length} răspunsuri`;
+    $("histHead").innerHTML = `<tr><th>Nume</th><th>Email</th><th>Telefon</th>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}<th>Trimis</th></tr>`;
+    $("histBody").innerHTML = hist.map((r) => `<tr><td style="font-weight:600">${esc(r.full_name)}</td><td class="small">${esc(r.email)}</td><td class="small">${esc(r.phone)}</td>${cols.map((c) => `<td>${esc(r.data?.[c])}</td>`).join("")}<td class="small">${date(r.submitted_at)}</td></tr>`).join("");
+    loadHist.cols = cols;
+  }
+  $("histForm").addEventListener("change", loadHist);
+  $("csvHist").addEventListener("click", () => download(($("histForm").value || "istoric") + ".csv",
+    [["nume","email","telefon",...(loadHist.cols || []),"trimis"], ...hist.map((r) => [r.full_name, r.email, r.phone, ...(loadHist.cols || []).map((c) => r.data?.[c]), r.submitted_at])]));
+
   // ---- Shell
   function show(t) {
-    tab = t; $("apps").hidden = t !== "apps"; $("events").hidden = t !== "events"; $("fb").hidden = t !== "fb";
+    tab = t; $("apps").hidden = t !== "apps"; $("events").hidden = t !== "events"; $("fb").hidden = t !== "fb"; $("hist").hidden = t !== "hist";
     document.querySelectorAll("#tabs a[data-tab]").forEach((a) => a.style.color = a.dataset.tab === t ? "#fff" : "");
-    ({ apps: loadApps, events: loadEvents, fb: loadFb })[t]();
+    ({ apps: loadApps, events: loadEvents, fb: loadFb, hist: loadHist })[t]();
   }
   $("tabs").addEventListener("click", async (e) => {
     const a = e.target.closest("a"); if (!a) return; e.preventDefault();
@@ -236,12 +264,12 @@
 
   async function boot(session) {
     $("login").hidden = !!session; $("tabs").hidden = !session;
-    if (!session) { $("apps").hidden = $("events").hidden = $("fb").hidden = true; return; }
+    if (!session) { $("apps").hidden = $("events").hidden = $("fb").hidden = $("hist").hidden = true; return; }
     // The real gate is RLS (is_admin() in the database); this only picks what to show.
     const { data: ok } = await sb.rpc("is_admin");
     if (!ok) {
       flash("err", `${session.user.email} nu are acces de admin.`);
-      $("tabs").hidden = true; $("apps").hidden = $("events").hidden = $("fb").hidden = true;
+      $("tabs").hidden = true; $("apps").hidden = $("events").hidden = $("fb").hidden = $("hist").hidden = true;
       await sb.auth.signOut({ scope: "local" });
       $("login").hidden = false;
       return;
