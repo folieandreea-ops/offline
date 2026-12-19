@@ -31,8 +31,8 @@
     </header>
 <main class="apply">
   <div class="apply-head">
-    <h1>Devino membru <span>Offline</span></h1>
-    <p class="lead">Completezi o singură dată. Citim fiecare aplicație ca să păstrăm un mediu sigur, echilibrat și orientat spre conexiuni autentice. După aprobare rezervi orice eveniment în câteva secunde.</p>
+    <h1 data-en="Become an <span>Offline</span> member">Devino membru <span>Offline</span></h1>
+    <p class="lead" data-en="You fill this in only once. We read every application to keep the space safe, balanced and focused on genuine connections. Once approved, you can book any event in seconds.">Completezi o singură dată. Citim fiecare aplicație ca să păstrăm un mediu sigur, echilibrat și orientat spre conexiuni autentice. După aprobare rezervi orice eveniment în câteva secunde.</p>
   </div>
 
   <form id="f" class="card apply-card" novalidate>
@@ -41,75 +41,75 @@
     <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <p class="small" id="stepLabel" aria-live="polite"></p>
 
-    <section class="step" data-name="Despre tine">
-      <h2>Despre tine</h2>
-      <fieldset><label class="lbl req" for="full_name">Nume complet / cum dorești să fii apelat(ă) la eveniment</label><input id="full_name" name="full_name" type="text" autocomplete="name" required></fieldset>
+    <section class="step" data-name="Despre tine" data-name-en="About you">
+      <h2 data-en="About you">Despre tine</h2>
+      <fieldset><label class="lbl req" for="full_name" data-en="Full name / what you'd like to be called at the event">Nume complet / cum dorești să fii apelat(ă) la eveniment</label><input id="full_name" name="full_name" type="text" autocomplete="name" required></fieldset>
       <div class="two">
         <fieldset><label class="lbl req" for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></fieldset>
-        <fieldset><label class="lbl req" for="phone">Telefon (WhatsApp)</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="07xx xxx xxx" required></fieldset>
+        <fieldset><label class="lbl req" for="phone" data-en="Phone (WhatsApp)">Telefon (WhatsApp)</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="07xx xxx xxx" required></fieldset>
       </div>
-      <p class="small" style="margin:-12px 0 20px">Telefonul îl folosim exclusiv pentru validarea locului și coordonarea logistică.</p>
-      <fieldset><label class="lbl" for="city">În ce oraș locuiești?</label><input id="city" name="city" type="text" autocomplete="address-level2"></fieldset>
-      <fieldset><legend class="req">Gen</legend><div class="chips" id="gender"></div>
-        <p class="small">Îl folosim doar ca să păstrăm echilibrul numeric la fiecare eveniment.</p></fieldset>
-      <fieldset><legend class="req">Intervalul de vârstă</legend><div class="chips" id="age_band"></div></fieldset>
+      <p class="small" style="margin:-12px 0 20px" data-en="We use your phone number only to confirm your spot and coordinate logistics.">Telefonul îl folosim exclusiv pentru validarea locului și coordonarea logistică.</p>
+      <fieldset><label class="lbl" for="city" data-en="Which city do you live in?">În ce oraș locuiești?</label><input id="city" name="city" type="text" autocomplete="address-level2"></fieldset>
+      <fieldset><legend class="req" data-en="Gender">Gen</legend><div class="chips" id="gender"></div>
+        <p class="small" data-en="We use this only to keep numbers balanced at each event.">Îl folosim doar ca să păstrăm echilibrul numeric la fiecare eveniment.</p></fieldset>
+      <fieldset><legend class="req" data-en="Age range">Intervalul de vârstă</legend><div class="chips" id="age_band"></div></fieldset>
     </section>
 
-    <section class="step" data-name="Stil de viață" hidden>
-      <h2>Stilul tău de viață</h2>
-      <fieldset><legend>Domeniul principal de activitate</legend><div class="chips col" id="industry"></div></fieldset>
-      <fieldset><legend>Care este stilul tău de viață și ritmul cotidian?</legend><div class="chips col" id="pace"></div></fieldset>
-      <fieldset><legend>Cum îți petreci de obicei timpul liber sau weekendurile?</legend><div class="chips" id="weekends"></div></fieldset>
+    <section class="step" data-name="Stil de viață" data-name-en="Lifestyle" hidden>
+      <h2 data-en="Your lifestyle">Stilul tău de viață</h2>
+      <fieldset><legend data-en="Main field of work">Domeniul principal de activitate</legend><div class="chips col" id="industry"></div></fieldset>
+      <fieldset><legend data-en="What is your lifestyle and daily pace like?">Care este stilul tău de viață și ritmul cotidian?</legend><div class="chips col" id="pace"></div></fieldset>
+      <fieldset><legend data-en="How do you usually spend your free time or weekends?">Cum îți petreci de obicei timpul liber sau weekendurile?</legend><div class="chips" id="weekends"></div></fieldset>
     </section>
 
-    <section class="step" data-name="Ce cauți" hidden>
-      <h2>Ce cauți la Offline</h2>
-      <fieldset><legend>Ce te-a motivat să te înscrii?</legend><div class="chips" id="motivation"></div></fieldset>
-      <fieldset><legend>Care este perspectiva ta principală în acest moment?</legend><div class="chips col" id="outlook"></div></fieldset>
-      <fieldset><legend>Ce contează cel mai mult pentru tine într-o relație?</legend><div class="chips" id="values"></div></fieldset>
-      <fieldset><legend>Ce apreciezi cel mai mult la oamenii din jurul tău?</legend><div class="chips" id="appreciate"></div></fieldset>
+    <section class="step" data-name="Ce cauți" data-name-en="What you're looking for" hidden>
+      <h2 data-en="What you're looking for at Offline">Ce cauți la Offline</h2>
+      <fieldset><legend data-en="What made you sign up?">Ce te-a motivat să te înscrii?</legend><div class="chips" id="motivation"></div></fieldset>
+      <fieldset><legend data-en="What is your main outlook right now?">Care este perspectiva ta principală în acest moment?</legend><div class="chips col" id="outlook"></div></fieldset>
+      <fieldset><legend data-en="What matters most to you in a relationship?">Ce contează cel mai mult pentru tine într-o relație?</legend><div class="chips" id="values"></div></fieldset>
+      <fieldset><legend data-en="What do you value most in the people around you?">Ce apreciezi cel mai mult la oamenii din jurul tău?</legend><div class="chips" id="appreciate"></div></fieldset>
       <fieldset><label class="lbl" for="flags">Red flags / Green flags</label><textarea id="flags" name="flags"></textarea></fieldset>
-      <fieldset><legend>La ce tip de evenimente ai veni?</legend><div class="chips" id="event_types"></div></fieldset>
-      <fieldset><label class="lbl" for="want_to_meet">Ce fel de oameni îți dorești să întâlnești?</label><textarea id="want_to_meet" name="want_to_meet"></textarea></fieldset>
-      <fieldset><label class="lbl" for="why_come">Ce te-ar motiva să participi la un eveniment Offline?</label><textarea id="why_come" name="why_come"></textarea></fieldset>
-      <fieldset><label class="lbl" for="age_range_wanted">Intervalul de vârstă în care ai fi deschis(ă) să cunoști pe cineva</label><input id="age_range_wanted" name="age_range_wanted" type="text" placeholder="ex. 28–38"></fieldset>
-      <fieldset><label class="lbl" for="seating_notes">Ce ar trebui să știm despre tine ca să te punem la aceeași masă cu oamenii potriviți?</label><textarea id="seating_notes" name="seating_notes"></textarea></fieldset>
+      <fieldset><legend data-en="What kind of events would you come to?">La ce tip de evenimente ai veni?</legend><div class="chips" id="event_types"></div></fieldset>
+      <fieldset><label class="lbl" for="want_to_meet" data-en="What kind of people would you like to meet?">Ce fel de oameni îți dorești să întâlnești?</label><textarea id="want_to_meet" name="want_to_meet"></textarea></fieldset>
+      <fieldset><label class="lbl" for="why_come" data-en="What would make you come to an Offline event?">Ce te-ar motiva să participi la un eveniment Offline?</label><textarea id="why_come" name="why_come"></textarea></fieldset>
+      <fieldset><label class="lbl" for="age_range_wanted" data-en="Age range you'd be open to meeting">Intervalul de vârstă în care ai fi deschis(ă) să cunoști pe cineva</label><input id="age_range_wanted" name="age_range_wanted" type="text" placeholder="ex. 28–38" data-en-placeholder="e.g. 28–38"></fieldset>
+      <fieldset><label class="lbl" for="seating_notes" data-en="What should we know about you to seat you with the right people?">Ce ar trebui să știm despre tine ca să te punem la aceeași masă cu oamenii potriviți?</label><textarea id="seating_notes" name="seating_notes"></textarea></fieldset>
     </section>
 
-    <section class="step" data-name="Reguli și acorduri" hidden>
-      <h2>Reguli și acorduri</h2>
-      <label class="ck"><input type="checkbox" id="r1" class="rule">Înțeleg că Offline este un spațiu sigur. Voi manifesta politețe, empatie și respect față de toți participanții.</label>
-      <label class="ck"><input type="checkbox" id="r2" class="rule">Pe durata evenimentului îmi păstrez telefonul în geantă sau buzunar, pe silențios.</label>
-      <label class="ck"><input type="checkbox" id="r3" class="rule">Locurile sunt limitate pentru echilibru; anunț din timp dacă nu pot ajunge.</label>
-      <fieldset class="sep"><legend class="req">Acord foto/video: la evenimente se fac fotografii pentru canalele oficiale Offline.</legend>
-        <div class="chips"><label class="ch"><input type="radio" name="photo" value="yes">Sunt de acord</label><label class="ch"><input type="radio" name="photo" value="no">Nu sunt de acord</label></div></fieldset>
+    <section class="step" data-name="Reguli și acorduri" data-name-en="Rules and consent" hidden>
+      <h2 data-en="Rules and consent">Reguli și acorduri</h2>
+      <label class="ck"><input type="checkbox" id="r1" class="rule"><span data-en="I understand Offline is a safe space. I will be polite, empathetic and respectful towards all participants.">Înțeleg că Offline este un spațiu sigur. Voi manifesta politețe, empatie și respect față de toți participanții.</span></label>
+      <label class="ck"><input type="checkbox" id="r2" class="rule"><span data-en="During the event I keep my phone in my bag or pocket, on silent.">Pe durata evenimentului îmi păstrez telefonul în geantă sau buzunar, pe silențios.</span></label>
+      <label class="ck"><input type="checkbox" id="r3" class="rule"><span data-en="Spots are limited to keep things balanced; I'll let you know in advance if I can't make it.">Locurile sunt limitate pentru echilibru; anunț din timp dacă nu pot ajunge.</span></label>
+      <fieldset class="sep"><legend class="req" data-en="Photo/video consent: photos are taken at events for Offline's official channels.">Acord foto/video: la evenimente se fac fotografii pentru canalele oficiale Offline.</legend>
+        <div class="chips"><label class="ch"><input type="radio" name="photo" value="yes"><span data-en="I agree">Sunt de acord</span></label><label class="ch"><input type="radio" name="photo" value="no"><span data-en="I don't agree">Nu sunt de acord</span></label></div></fieldset>
       <div class="sep">
-        <label class="ck"><input type="checkbox" id="is_adult">Am cel puțin 18 ani.</label>
-        <label class="ck"><input type="checkbox" id="privacy"><span>Am citit <a href="confidentialitate.html" target="_blank">Politica de confidențialitate</a> și <a href="terms.html" target="_blank">Termenii și condițiile</a>.</span></label>
-        <label class="ck"><input type="checkbox" id="marketing">Vreau să primesc pe email anunțuri despre evenimente noi (opțional).</label>
+        <label class="ck"><input type="checkbox" id="is_adult"><span data-en="I am at least 18 years old.">Am cel puțin 18 ani.</span></label>
+        <label class="ck"><input type="checkbox" id="privacy"><span data-en="I have read the <a href=&quot;confidentialitate.html&quot; target=&quot;_blank&quot;>Privacy Policy</a> and the <a href=&quot;terms.html&quot; target=&quot;_blank&quot;>Terms and Conditions</a>.">Am citit <a href="confidentialitate.html" target="_blank">Politica de confidențialitate</a> și <a href="terms.html" target="_blank">Termenii și condițiile</a>.</span></label>
+        <label class="ck"><input type="checkbox" id="marketing"><span data-en="Email me about new events (optional).">Vreau să primesc pe email anunțuri despre evenimente noi (opțional).</span></label>
       </div>
       <div id="captcha" style="margin:18px 0 0"></div>
     </section>
 
     <div id="out" role="status" aria-live="polite"></div>
     <div class="nav-btns">
-      <button class="btn ghost" id="back" type="button" hidden>Înapoi</button>
+      <button class="btn ghost" id="back" type="button" hidden data-en="Back">Înapoi</button>
       <button class="btn" id="send" type="submit">Continuă</button>
     </div>
   </form>
 
   <div id="done" hidden class="card apply-card" style="text-align:center;padding:48px 22px">
     <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="#ff2a85" stroke-width="3"/><path d="M20 33l8 8 16-17" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h2 style="margin:14px 0 8px">Aplicația ta e în analiză</h2>
-    <p class="lead" style="margin:0 auto;max-width:420px">Îți scriem pe email în cel mult 48 de ore. După aprobare primești un link cu care rezervi orice eveniment, fără să mai completezi nimic.</p>
+    <h2 style="margin:14px 0 8px" data-en="Your application is being reviewed">Aplicația ta e în analiză</h2>
+    <p class="lead" style="margin:0 auto;max-width:420px" data-en="We'll email you within 48 hours. Once approved, you'll get a link to book any event without filling anything in again.">Îți scriem pe email în cel mult 48 de ore. După aprobare primești un link cu care rezervi orice eveniment, fără să mai completezi nimic.</p>
   </div>
 </main>
 
 <script>
 {
   const O = {
-    gender: [["f","Femeie"],["m","Bărbat"],["undisclosed","Prefer să nu spun"]],
-    age_band: [["20-26","20–26 ani"],["27-34","27–34 ani"],["35-42","35–42 ani"],["43+","43+ ani"]],
+    gender: [["f","Femeie","Woman"],["m","Bărbat","Man"],["undisclosed","Prefer să nu spun","Prefer not to say"]],
+    age_band: [["20-26","20–26 ani","20–26"],["27-34","27–34 ani","27–34"],["35-42","35–42 ani","35–42"],["43+","43+ ani","43+"]],
     industry: ["Tech / IT / Inginerie","Business / Management / Antreprenoriat / Finanțe","Creative / Arte / Media / Marketing","Medical / Legal / Consultanță","Educație / Cercetare / ONG"],
     pace: ["Foarte dinamic / Orientat spre carieră și proiecte personale","Echilibrat (muncă, hobby-uri, timp liber dedicat dezvoltării personale)","Creativ / Independent / Flexibil"],
     weekends: ["Sport, fitness, activități în aer liber","Artă, teatru, lectură, evenimente culturale","Socializare în grupuri restrânse, cafenele, board games","Călătorii, explorare urbană sau natură"],
@@ -119,15 +119,32 @@
     appreciate: ["Umorul","Inteligența","Bunătatea","Ambiția","Sinceritatea","Energia bună","Maturitatea","Curiozitatea","Spontaneitatea","Empatia","Încrederea în sine","Autenticitatea"],
     event_types: ["Dating","Cină în grup","Drinks & socializare","Speed dating","Game night","Party","Activități / experiențe","Excursii / day trips","Evenimente pentru expați","Evenimente tematice"],
   };
+  // English labels; the stored value stays the Romanian one, so admin and old data match.
+  const EN = {
+    industry: ["Tech / IT / Engineering","Business / Management / Entrepreneurship / Finance","Creative / Arts / Media / Marketing","Medical / Legal / Consulting","Education / Research / NGO"],
+    pace: ["Very dynamic / Focused on career and personal projects","Balanced (work, hobbies, time for personal growth)","Creative / Independent / Flexible"],
+    weekends: ["Sports, fitness, outdoor activities","Art, theatre, reading, cultural events","Socialising in small groups, cafés, board games","Travel, exploring the city or nature"],
+    motivation: ["Dating","Meeting new people","Friendship / Socialising","Experiences and activities","Not sure exactly, but I want to break my routine","I'm open to anything"],
+    outlook: ["I'm looking for a stable, genuine relationship.","I want to grow my circle of friends and meet great people in Bucharest.","I'm open to any kind of sincere human connection, with no pressure for a set outcome."],
+    values: ["Communication","Trust","Humour","Attraction and chemistry","Emotional maturity","Affection","Stability","Independence","Ambition","Shared values","Spontaneity","Loyalty"],
+    appreciate: ["Humour","Intelligence","Kindness","Ambition","Honesty","Good energy","Maturity","Curiosity","Spontaneity","Empathy","Self-confidence","Authenticity"],
+    event_types: ["Dating","Group dinner","Drinks & socialising","Speed dating","Game night","Party","Activities / experiences","Trips / day trips","Events for expats","Themed events"],
+  };
+  const T = (ro, en) => window.I18N.t(ro, en);
   const single = new Set(["gender","age_band","industry","pace","outlook"]);
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  for (const [k, list] of Object.entries(O)) {
-    const type = single.has(k) ? "radio" : "checkbox";
-    document.getElementById(k).innerHTML = list.map((o) => {
-      const [v, l] = Array.isArray(o) ? o : [o, o];
-      return `<label class="ch"><input type="${type}" name="${k}" value="${esc(v)}">${esc(l)}</label>`;
-    }).join("");
+  function renderChips() {
+    for (const [k, list] of Object.entries(O)) {
+      const type = single.has(k) ? "radio" : "checkbox";
+      const box = document.getElementById(k);
+      const checked = new Set([...box.querySelectorAll("input:checked")].map((i) => i.value));
+      box.innerHTML = list.map((o, i) => {
+        const [v, ro, en] = Array.isArray(o) ? o : [o, o, EN[k][i]];
+        return `<label class="ch"><input type="${type}" name="${k}" value="${esc(v)}"${checked.has(v) ? " checked" : ""}>${esc(T(ro, en))}</label>`;
+      }).join("");
+    }
   }
+  renderChips();
 
   const f = document.getElementById("f"), out = document.getElementById("out"), send = document.getElementById("send");
   const val = (n) => f.querySelector(`[name="${n}"]:checked`)?.value ?? "";
@@ -143,27 +160,33 @@
     step = n;
     steps.forEach((el, i) => el.hidden = i !== n);
     bars.forEach((b, i) => b.classList.toggle("on", i <= n));
-    $("stepLabel").textContent = `Pasul ${n + 1} din ${steps.length} · ${steps[n].dataset.name}`;
     $("back").hidden = n === 0;
-    send.textContent = n === steps.length - 1 ? "Trimite aplicația" : "Continuă";
+    labels();
     out.innerHTML = "";
     f.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   }
+  const sendLabel = () => step === steps.length - 1 ? T("Trimite aplicația", "Send application") : T("Continuă", "Continue");
+  function labels() {
+    const s = steps[step].dataset;
+    $("stepLabel").textContent = T(`Pasul ${step + 1} din ${steps.length} · ${s.name}`, `Step ${step + 1} of ${steps.length} · ${s.nameEn}`);
+    if (!send.disabled) send.textContent = sendLabel();
+  }
+  window.I18N.onChange(() => { renderChips(); labels(); out.innerHTML = ""; });
   function missingFor(n) {
     const m = [];
     if (n === 0) {
-      if (!txt("full_name")) m.push("nume");
+      if (!txt("full_name")) m.push(T("nume", "name"));
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(txt("email"))) m.push("email");
-      if (txt("phone").replace(/\D/g, "").length < 9) m.push("telefon");
-      if (!val("gender")) m.push("gen");
-      if (!val("age_band")) m.push("vârstă");
+      if (txt("phone").replace(/\D/g, "").length < 9) m.push(T("telefon", "phone"));
+      if (!val("gender")) m.push(T("gen", "gender"));
+      if (!val("age_band")) m.push(T("vârstă", "age"));
     }
     if (n === 3) {
-      if ([...f.querySelectorAll(".rule")].some((c) => !c.checked)) m.push("cele 3 reguli");
-      if (!val("photo")) m.push("acord foto");
+      if ([...f.querySelectorAll(".rule")].some((c) => !c.checked)) m.push(T("cele 3 reguli", "the 3 rules"));
+      if (!val("photo")) m.push(T("acord foto", "photo consent"));
       if (!$("is_adult").checked) m.push("18+");
-      if (!$("privacy").checked) m.push("politica de confidențialitate");
-      if (captchaOn && !(window.hcaptcha?.getResponse() ?? "")) m.push("verificarea anti-spam");
+      if (!$("privacy").checked) m.push(T("politica de confidențialitate", "privacy policy"));
+      if (captchaOn && !(window.hcaptcha?.getResponse() ?? "")) m.push(T("verificarea anti-spam", "the anti-spam check"));
     }
     return m;
   }
@@ -172,10 +195,10 @@
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const missing = missingFor(step);
-    if (missing.length) return show("err", "Mai completează: " + esc(missing.join(", ")) + ".");
+    if (missing.length) return show("err", T("Mai completează: ", "Please complete: ") + esc(missing.join(", ")) + ".");
     if (step < steps.length - 1) return go(step + 1);
 
-    send.disabled = true; send.textContent = "Se trimite…";
+    send.disabled = true; send.textContent = T("Se trimite…", "Sending…");
     const body = {
       website: f.website.value,
       captcha: window.hcaptcha?.getResponse() ?? "",
@@ -201,20 +224,23 @@
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) { f.hidden = true; $("done").hidden = false; scrollTo(0, 0); return; }
       if (j.error === "already_registered") {
-        send.disabled = false; send.textContent = "Trimite aplicația";
+        send.disabled = false; send.textContent = sendLabel();
         return show("err", j.status === "approved"
-          ? 'Ești deja membru Offline cu acest email. <a href="rezerva.html">Intră în cont și rezervă</a>.'
+          ? T('Ești deja membru Offline cu acest email. <a href="rezerva.html">Intră în cont și rezervă</a>.',
+              'You\'re already an Offline member with this email. <a href="rezerva.html">Sign in and book</a>.')
           : j.status === "pending"
-          ? "Avem deja o aplicație cu acest email și e în analiză. Îți scriem în cel mult 48 de ore."
-          : "Există deja o aplicație cu acest email. Dacă e o greșeală, scrie-ne.");
+          ? T("Avem deja o aplicație cu acest email și e în analiză. Îți scriem în cel mult 48 de ore.",
+              "We already have an application with this email and it's being reviewed. We'll email you within 48 hours.")
+          : T("Există deja o aplicație cu acest email. Dacă e o greșeală, scrie-ne.",
+              "There's already an application with this email. If that's a mistake, write to us."));
       }
-      show("err", j.error === "captcha" ? "Verificarea anti-spam a eșuat. Încearcă din nou." + (j.codes?.length ? " (" + esc(j.codes.join(", ")) + ")" : "") :
-                  j.error === "invalid" ? "Verifică datele de la primul pas." : "Ceva n-a mers. Încearcă din nou în câteva minute.");
+      show("err", j.error === "captcha" ? T("Verificarea anti-spam a eșuat. Încearcă din nou.", "The anti-spam check failed. Please try again.") + (j.codes?.length ? " (" + esc(j.codes.join(", ")) + ")" : "") :
+                  j.error === "invalid" ? T("Verifică datele de la primul pas.", "Please check your details in step 1.") : T("Ceva n-a mers. Încearcă din nou în câteva minute.", "Something went wrong. Please try again in a few minutes."));
     } catch {
-      show("err", "Nu ne-am putut conecta. Verifică internetul și încearcă din nou.");
+      show("err", T("Nu ne-am putut conecta. Verifică internetul și încearcă din nou.", "We couldn't connect. Check your internet connection and try again."));
     }
     window.hcaptcha?.reset();
-    send.disabled = false; send.textContent = "Trimite aplicația";
+    send.disabled = false; send.textContent = sendLabel();
   });
 
   // hCaptcha loads only once a site key is configured.
@@ -223,7 +249,7 @@
   else {
     window.hcOnload = () => window.hcaptcha.render("captcha", { sitekey: window.OFFLINE.hcaptchaSiteKey, theme: "dark" });
     const s = document.createElement("script");
-    s.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=hcOnload&hl=ro";
+    s.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=hcOnload&hl=" + window.I18N.lang;
     s.async = true;
     document.head.appendChild(s);
   }

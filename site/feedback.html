@@ -31,35 +31,35 @@
     </header>
 <main class="apply">
   <div class="apply-head">
-    <h1>Cum a fost seara <span>Offline</span>?</h1>
-    <p class="lead">Două minute ne ajută să facem următoarea ediție și mai bună. Răspunsurile sunt anonime, dacă nu scrii tu altceva.</p>
+    <h1 data-en="How was your <span>Offline</span> evening?">Cum a fost seara <span>Offline</span>?</h1>
+    <p class="lead" data-en="Two minutes of your time helps us make the next one even better. Your answers are anonymous unless you choose to tell us who you are.">Două minute ne ajută să facem următoarea ediție și mai bună. Răspunsurile sunt anonime, dacă nu scrii tu altceva.</p>
   </div>
 
   <form id="f" class="card apply-card" novalidate>
     <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
 
-    <fieldset><label class="lbl" for="event_label">La ce eveniment ai fost?</label><input id="event_label" type="text" placeholder="ex. Speed dating, 13 decembrie"></fieldset>
+    <fieldset><label class="lbl" for="event_label" data-en="Which event did you attend?">La ce eveniment ai fost?</label><input id="event_label" type="text" placeholder="ex. Speed dating, 13 decembrie" data-en-placeholder="e.g. Speed dating, 13 December"></fieldset>
 
-    <fieldset><legend class="req">Cum ai descrie experiența ta?</legend>
-      <div class="stars" id="stars" role="radiogroup" aria-label="Notă de la 1 la 5"></div></fieldset>
+    <fieldset><legend class="req" data-en="How would you describe your experience?">Cum ai descrie experiența ta?</legend>
+      <div class="stars" id="stars" role="radiogroup" aria-label="Notă de la 1 la 5" data-en-aria-label="Rating from 1 to 5"></div></fieldset>
 
-    <fieldset><legend class="req">Ți s-a părut utilă politica „fără ecrane”?</legend><div class="chips col" id="no_screens"></div></fieldset>
-    <fieldset><legend class="req">Cum ți s-a părut echilibrul și atmosfera?</legend><div class="chips col" id="atmosphere"></div></fieldset>
-    <fieldset><label class="lbl" for="clicked_with">Ai rezonat cu cineva și ți-ar plăcea să reiei legătura?</label>
-      <textarea id="clicked_with" placeholder="Numele persoanei. Dacă e reciproc, vă punem noi în legătură."></textarea></fieldset>
-    <fieldset><label class="lbl" for="venue">Cum ți s-au părut locația și organizarea? Ai sugestii?</label><textarea id="venue"></textarea></fieldset>
-    <fieldset><legend class="req">Ce ai vrea să vezi diferit la edițiile următoare?</legend><div class="chips col" id="change"></div></fieldset>
-    <fieldset><label class="lbl" for="one_word">Un cuvânt sau o frază despre seară</label><input id="one_word" type="text"></fieldset>
+    <fieldset><legend class="req" data-en="Did you find the &quot;no screens&quot; policy useful?">Ți s-a părut utilă politica „fără ecrane”?</legend><div class="chips col" id="no_screens"></div></fieldset>
+    <fieldset><legend class="req" data-en="How did you find the balance and atmosphere?">Cum ți s-a părut echilibrul și atmosfera?</legend><div class="chips col" id="atmosphere"></div></fieldset>
+    <fieldset><label class="lbl" for="clicked_with" data-en="Did you click with someone and would like to get back in touch?">Ai rezonat cu cineva și ți-ar plăcea să reiei legătura?</label>
+      <textarea id="clicked_with" placeholder="Numele persoanei. Dacă e reciproc, vă punem noi în legătură." data-en-placeholder="Their name. If it's mutual, we'll put you in touch."></textarea></fieldset>
+    <fieldset><label class="lbl" for="venue" data-en="What did you think of the venue and organisation? Any suggestions?">Cum ți s-au părut locația și organizarea? Ai sugestii?</label><textarea id="venue"></textarea></fieldset>
+    <fieldset><legend class="req" data-en="What would you like to see done differently next time?">Ce ai vrea să vezi diferit la edițiile următoare?</legend><div class="chips col" id="change"></div></fieldset>
+    <fieldset><label class="lbl" for="one_word" data-en="One word or phrase about the evening">Un cuvânt sau o frază despre seară</label><input id="one_word" type="text"></fieldset>
 
     <div id="captcha" style="margin:8px 0 0"></div>
     <div id="out" role="status" aria-live="polite"></div>
-    <div class="nav-btns"><button class="btn" id="send" type="submit">Trimite feedback</button></div>
+    <div class="nav-btns"><button class="btn" id="send" type="submit" data-en="Send feedback">Trimite feedback</button></div>
   </form>
 
   <div id="done" hidden class="card apply-card" style="text-align:center;padding:48px 22px">
-    <h2 style="margin:0 0 8px">Mulțumim!</h2>
-    <p class="lead" style="margin:0 auto;max-width:420px">Citim fiecare răspuns. Ne vedem la următoarea seară Offline.</p>
-    <p style="margin-top:20px"><a class="btn ghost" href="calendar.html">Vezi calendarul</a></p>
+    <h2 style="margin:0 0 8px" data-en="Thank you!">Mulțumim!</h2>
+    <p class="lead" style="margin:0 auto;max-width:420px" data-en="We read every answer. See you at the next Offline evening.">Citim fiecare răspuns. Ne vedem la următoarea seară Offline.</p>
+    <p style="margin-top:20px"><a class="btn ghost" href="calendar.html" data-en="See the calendar">Vezi calendarul</a></p>
   </div>
 </main>
 
@@ -70,11 +70,25 @@
     atmosphere: ["Foarte relaxantă și naturală", "Dinamică, dar uneori puțin agitată", "Rigidă la început, dar s-a dezghețat pe parcurs"],
     change: ["Mai mult timp pentru socializare liberă după activități", "Ediții tematice (ex: board games, wine tasting, artă)", "Locații diferite în București"],
   };
+  // English labels; the stored value stays the Romanian one.
+  const EN = {
+    no_screens: ["Yes, absolutely! It helped me be 100% present.", "It was interesting, though it took me a while to get used to it.", "I didn't notice a big difference."],
+    atmosphere: ["Very relaxed and natural", "Lively, but a bit hectic at times", "Stiff at first, but it warmed up along the way"],
+    change: ["More time for free socialising after the activities", "Themed editions (e.g. board games, wine tasting, art)", "Different venues in Bucharest"],
+  };
+  const T = (ro, en) => window.I18N.t(ro, en);
   const $ = (id) => document.getElementById(id);
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  for (const [k, list] of Object.entries(O))
-    $(k).innerHTML = list.map((o) => `<label class="ch"><input type="radio" name="${k}" value="${esc(o)}">${esc(o)}</label>`).join("");
-  $("stars").innerHTML = [5,4,3,2,1].map((n) => `<label class="star"><input type="radio" name="rating" value="${n}" aria-label="${n} din 5"><span aria-hidden="true">★</span></label>`).join("");
+  function renderChips() {
+    for (const [k, list] of Object.entries(O)) {
+      const was = $(k).querySelector("input:checked")?.value;
+      $(k).innerHTML = list.map((o, i) => `<label class="ch"><input type="radio" name="${k}" value="${esc(o)}"${o === was ? " checked" : ""}>${esc(T(o, EN[k][i]))}</label>`).join("");
+    }
+    $("stars").querySelectorAll("input").forEach((i) => i.setAttribute("aria-label", T(`${i.value} din 5`, `${i.value} out of 5`)));
+  }
+  $("stars").innerHTML = [5,4,3,2,1].map((n) => `<label class="star"><input type="radio" name="rating" value="${n}"><span aria-hidden="true">★</span></label>`).join("");
+  renderChips();
+  window.I18N.onChange(() => { renderChips(); $("out").innerHTML = ""; });
 
   const f = $("f"), out = $("out"), send = $("send");
   const val = (n) => f.querySelector(`[name="${n}"]:checked`)?.value ?? "";
@@ -84,13 +98,13 @@
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const miss = [];
-    if (!val("rating")) miss.push("nota");
-    if (!val("no_screens")) miss.push("politica fără ecrane");
-    if (!val("atmosphere")) miss.push("atmosfera");
-    if (!val("change")) miss.push("ce ai schimba");
-    if (captchaOn && !(window.hcaptcha?.getResponse() ?? "")) miss.push("verificarea anti-spam");
-    if (miss.length) return show("Mai completează: " + miss.join(", ") + ".");
-    send.disabled = true; send.textContent = "Se trimite…";
+    if (!val("rating")) miss.push(T("nota", "rating"));
+    if (!val("no_screens")) miss.push(T("politica fără ecrane", "no-screens policy"));
+    if (!val("atmosphere")) miss.push(T("atmosfera", "atmosphere"));
+    if (!val("change")) miss.push(T("ce ai schimba", "what you'd change"));
+    if (captchaOn && !(window.hcaptcha?.getResponse() ?? "")) miss.push(T("verificarea anti-spam", "the anti-spam check"));
+    if (miss.length) return show(T("Mai completează: ", "Please complete: ") + miss.join(", ") + ".");
+    send.disabled = true; send.textContent = T("Se trimite…", "Sending…");
     try {
       const r = await fetch(window.OFFLINE.fn("feedback"), {
         method: "POST",
@@ -104,17 +118,17 @@
       });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) { f.hidden = true; $("done").hidden = false; scrollTo(0, 0); return; }
-      show(j.error === "captcha" ? "Verificarea anti-spam a eșuat. Încearcă din nou." + (j.codes?.length ? " (" + esc(j.codes.join(", ")) + ")" : "") : "Ceva n-a mers. Încearcă din nou.");
-    } catch { show("Nu ne-am putut conecta. Încearcă din nou."); }
+      show(j.error === "captcha" ? T("Verificarea anti-spam a eșuat. Încearcă din nou.", "The anti-spam check failed. Please try again.") + (j.codes?.length ? " (" + esc(j.codes.join(", ")) + ")" : "") : T("Ceva n-a mers. Încearcă din nou.", "Something went wrong. Please try again."));
+    } catch { show(T("Nu ne-am putut conecta. Încearcă din nou.", "We couldn't connect. Please try again.")); }
     window.hcaptcha?.reset();
-    send.disabled = false; send.textContent = "Trimite feedback";
+    send.disabled = false; send.textContent = T("Trimite feedback", "Send feedback");
   });
 
   if (!captchaOn) $("captcha").hidden = true;
   else {
     window.hcOnload = () => window.hcaptcha.render("captcha", { sitekey: window.OFFLINE.hcaptchaSiteKey, theme: "dark" });
     const s = document.createElement("script");
-    s.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=hcOnload&hl=ro"; s.async = true;
+    s.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=hcOnload&hl=" + window.I18N.lang; s.async = true;
     document.head.appendChild(s);
   }
 }

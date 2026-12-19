@@ -71,32 +71,32 @@
 
     <main class="nye-container">
         <h1 data-ro="Înscriere Revelion" data-en="New Year's Eve sign-up">Înscriere Revelion</h1>
-        <p class="lead">Revelion Offline la Până Mâine Bar, 31 decembrie.</p>
+        <p class="lead" data-en="Offline New Year's Eve at Până Mâine Bar, 31 December.">Revelion Offline la Până Mâine Bar, 31 decembrie.</p>
 
         <form id="f" class="card apply-card" novalidate style="text-align:left">
             <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
 
-            <fieldset><legend class="req">Ce tip de acces dorești?</legend>
-                <div class="chips col" id="types"><p class="small">Se încarcă…</p></div></fieldset>
+            <fieldset><legend class="req" data-en="Which type of entry would you like?">Ce tip de acces dorești?</legend>
+                <div class="chips col" id="types"><p class="small" data-en="Loading…">Se încarcă…</p></div></fieldset>
 
-            <fieldset id="qtyBox" hidden><label class="lbl" for="qty">Câte bilete?</label>
+            <fieldset id="qtyBox" hidden><label class="lbl" for="qty" data-en="How many tickets?">Câte bilete?</label>
                 <select id="qty" style="width:auto"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
                 <p class="small" id="total"></p></fieldset>
 
             <details class="card" style="margin:0 0 22px;background:#0b0b0b">
-                <summary style="cursor:pointer;font-weight:600">Ce conține meniul bufetului</summary>
-                <p style="color:#ccc;font-size:15px;margin:10px 0 0">Sarmale, friptură de porc și friptură de pui, ciupercuțe pane, chiftele / șnițel (pui sau porc), ruladă de pui cu prune uscate / curcan în bacon cu porc și curmale, ruladă de spanac cu cremă de brânză și ciuperci, bărcuțe de ardei cu cremă de brânză / salată de vinete, telemea, cașcaval, roșii, măsline și cârnăciori sticks. Desert: Verden beste și ruladă de ciocolată.</p>
+                <summary style="cursor:pointer;font-weight:600" data-en="What's on the buffet menu">Ce conține meniul bufetului</summary>
+                <p style="color:#ccc;font-size:15px;margin:10px 0 0" data-en="Sarmale (cabbage rolls), roast pork and roast chicken, breaded mushrooms, meatballs / schnitzel (chicken or pork), chicken roulade with prunes / turkey wrapped in bacon with pork and dates, spinach roulade with cream cheese and mushrooms, pepper boats with cream cheese / aubergine salad, telemea cheese, cașcaval cheese, tomatoes, olives and sausage sticks. Dessert: Verden beste and chocolate roulade.">Sarmale, friptură de porc și friptură de pui, ciupercuțe pane, chiftele / șnițel (pui sau porc), ruladă de pui cu prune uscate / curcan în bacon cu porc și curmale, ruladă de spanac cu cremă de brânză și ciuperci, bărcuțe de ardei cu cremă de brânză / salată de vinete, telemea, cașcaval, roșii, măsline și cârnăciori sticks. Desert: Verden beste și ruladă de ciocolată.</p>
             </details>
 
-            <fieldset><label class="lbl req" for="full_name">Nume și prenume</label><input id="full_name" type="text" autocomplete="name"></fieldset>
+            <fieldset><label class="lbl req" for="full_name" data-en="Full name">Nume și prenume</label><input id="full_name" type="text" autocomplete="name"></fieldset>
             <div class="two">
                 <fieldset><label class="lbl req" for="email">Email</label><input id="email" type="email" autocomplete="email"></fieldset>
-                <fieldset><label class="lbl req" for="phone">Telefon (WhatsApp)</label><input id="phone" type="tel" autocomplete="tel" placeholder="07xx xxx xxx"></fieldset>
+                <fieldset><label class="lbl req" for="phone" data-en="Phone (WhatsApp)">Telefon (WhatsApp)</label><input id="phone" type="tel" autocomplete="tel" placeholder="07xx xxx xxx"></fieldset>
             </div>
-            <fieldset><label class="lbl" for="note">Observații (alergii, preferințe de meniu, cu cine vii)</label><textarea id="note"></textarea></fieldset>
+            <fieldset><label class="lbl" for="note" data-en="Notes (allergies, menu preferences, who you're coming with)">Observații (alergii, preferințe de meniu, cu cine vii)</label><textarea id="note"></textarea></fieldset>
 
-            <label class="ck"><input type="checkbox" id="refund">Înțeleg că după 27 decembrie nu se mai fac rambursări, dar locul se poate transfera altei persoane anunțând organizatorii.</label>
-            <label class="ck"><input type="checkbox" id="privacy"><span>Am citit <a href="confidentialitate.html" target="_blank">Politica de confidențialitate</a> și <a href="terms.html" target="_blank">Termenii</a>.</span></label>
+            <label class="ck"><input type="checkbox" id="refund"><span data-en="I understand there are no refunds after 27 December, but my spot can be transferred to someone else by letting the organisers know.">Înțeleg că după 27 decembrie nu se mai fac rambursări, dar locul se poate transfera altei persoane anunțând organizatorii.</span></label>
+            <label class="ck"><input type="checkbox" id="privacy"><span data-en="I have read the <a href=&quot;confidentialitate.html&quot; target=&quot;_blank&quot;>Privacy Policy</a> and the <a href=&quot;terms.html&quot; target=&quot;_blank&quot;>Terms</a>.">Am citit <a href="confidentialitate.html" target="_blank">Politica de confidențialitate</a> și <a href="terms.html" target="_blank">Termenii</a>.</span></label>
 
             <div id="captcha" style="margin:8px 0 0"></div>
             <div id="out" role="status" aria-live="polite"></div>
@@ -118,46 +118,63 @@
 {
   const cfg = window.OFFLINE, $ = (id) => document.getElementById(id);
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const lei = (b) => (b / 100).toLocaleString("ro-RO") + " lei";
+  const T = (ro, en) => window.I18N.t(ro, en);
+  const lei = (b) => (b / 100).toLocaleString(window.I18N.locale) + " lei";
+  // Ticket names live in the database in Romanian only; English by ticket code.
+  const LABEL_EN = { buffet: "Ticket with buffet: event entry + buffet", bar: "Bar entry only, no buffet (free entry)" };
+  const label = (t) => (window.I18N.lang === "en" && LABEL_EN[t.code]) || t.label_ro;
   const f = $("f"), out = $("out"), send = $("send");
   const show = (html) => { out.innerHTML = `<div class="msg err">${html}</div>`; };
   const captchaOn = cfg.hcaptchaSiteKey.indexOf("REPLACE") !== 0;
-  let types = [];
+  let types = [], loadFailed = false, doneMsg = null;
 
-  function done(title, text) { f.hidden = true; $("done").hidden = false; $("doneTitle").textContent = title; $("doneText").textContent = text; scrollTo(0, 0); }
+  function done(msg) { doneMsg = msg; f.hidden = true; $("done").hidden = false; $("doneTitle").textContent = msg[0](); $("doneText").textContent = msg[1](); scrollTo(0, 0); }
+  const PAID = [() => T("Plata a fost primită!", "Payment received!"), () => T("Ești pe lista de Revelion. Chitanța de la Stripe vine pe email. Ne vedem pe 31 decembrie.", "You're on the New Year's Eve list. Your Stripe receipt is on its way by email. See you on 31 December.")];
+  const FREE = [() => T("Ești pe listă!", "You're on the list!"), () => T("Intrarea la bar e confirmată. Ne vedem pe 31 decembrie la Până Mâine Bar.", "Your bar entry is confirmed. See you on 31 December at Până Mâine Bar.")];
   const q = new URLSearchParams(location.search);
-  if (q.get("paid")) done("Plata a fost primită!", "Ești pe lista de Revelion. Chitanța de la Stripe vine pe email. Ne vedem pe 31 decembrie.");
-  if (q.get("cancel")) show("Plata a fost anulată. Poți încerca din nou mai jos.");
+  if (q.get("paid")) done(PAID);
+  if (q.get("cancel")) show(T("Plata a fost anulată. Poți încerca din nou mai jos.", "Payment was cancelled. You can try again below."));
 
   function selected() { return types.find((t) => t.id === f.querySelector('[name="type"]:checked')?.value); }
   function update() {
     const t = selected();
     $("qtyBox").hidden = !t || t.price_bani === 0;
     $("total").textContent = t && t.price_bani ? `Total: ${lei(t.price_bani * Number($("qty").value))}` : "";
-    send.textContent = !t ? "Continuă" : t.price_bani ? "Plătește cu cardul" : "Confirmă intrarea";
+    if (!send.disabled) send.textContent = !t ? T("Continuă", "Continue") : t.price_bani ? T("Plătește cu cardul", "Pay by card") : T("Confirmă intrarea", "Confirm entry");
   }
+  function renderTypes() {
+    const was = f.querySelector('[name="type"]:checked')?.value;
+    if (loadFailed) { $("types").innerHTML = `<p class="small">${T("Nu am putut încărca biletele. Reîncarcă pagina.", "We couldn't load the tickets. Please reload the page.")}</p>`; return; }
+    $("types").innerHTML = types.length ? types.map((t) => `<label class="ch"><input type="radio" name="type" value="${esc(t.id)}"${t.id === was ? " checked" : ""}><span>${esc(label(t))}${t.price_bani ? ` · <b>${esc(lei(t.price_bani))}</b> ${T("/ persoană", "per person")}` : ""}</span></label>`).join("")
+      : `<p class="small">${T("Înscrierile pentru Revelion s-au închis.", "New Year's Eve sign-ups are closed.")}</p>`;
+    f.querySelectorAll('[name="type"]').forEach((i) => i.addEventListener("change", update));
+  }
+  window.I18N.onChange(() => {
+    if (types.length || loadFailed) renderTypes();
+    update(); out.innerHTML = "";
+    if (doneMsg) { $("doneTitle").textContent = doneMsg[0](); $("doneText").textContent = doneMsg[1](); }
+  });
+  update();
 
   fetch(`${cfg.supabaseUrl}/rest/v1/ticket_types?event_slug=eq.nye-2026&order=sort`, { headers: { apikey: cfg.supabaseAnonKey } })
     .then((r) => r.json()).then((rows) => {
       types = Array.isArray(rows) ? rows.filter((t) => !t.sales_until || new Date(t.sales_until) > new Date()) : [];
-      $("types").innerHTML = types.length ? types.map((t) => `<label class="ch"><input type="radio" name="type" value="${esc(t.id)}"><span>${esc(t.label_ro)}${t.price_bani ? ` · <b>${esc(lei(t.price_bani))}</b> / persoană` : ""}</span></label>`).join("")
-        : `<p class="small">Înscrierile pentru Revelion s-au închis.</p>`;
-      f.querySelectorAll('[name="type"]').forEach((i) => i.addEventListener("change", update));
-    }).catch(() => { $("types").innerHTML = `<p class="small">Nu am putut încărca biletele. Reîncarcă pagina.</p>`; });
+      renderTypes();
+    }).catch(() => { loadFailed = true; renderTypes(); });
   $("qty").addEventListener("change", update);
 
   f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const t = selected(), miss = [];
-    if (!t) miss.push("tipul de acces");
-    if (!$("full_name").value.trim()) miss.push("nume");
+    if (!t) miss.push(T("tipul de acces", "type of entry"));
+    if (!$("full_name").value.trim()) miss.push(T("nume", "name"));
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("email").value.trim())) miss.push("email");
-    if ($("phone").value.replace(/\D/g, "").length < 9) miss.push("telefon");
-    if (!$("refund").checked) miss.push("politica de rambursare");
-    if (!$("privacy").checked) miss.push("politica de confidențialitate");
-    if (captchaOn && !(window.hcaptcha?.getResponse() ?? "")) miss.push("verificarea anti-spam");
-    if (miss.length) return show("Mai completează: " + esc(miss.join(", ")) + ".");
-    send.disabled = true; const label = send.textContent; send.textContent = "Se trimite…";
+    if ($("phone").value.replace(/\D/g, "").length < 9) miss.push(T("telefon", "phone"));
+    if (!$("refund").checked) miss.push(T("politica de rambursare", "refund policy"));
+    if (!$("privacy").checked) miss.push(T("politica de confidențialitate", "privacy policy"));
+    if (captchaOn && !(window.hcaptcha?.getResponse() ?? "")) miss.push(T("verificarea anti-spam", "the anti-spam check"));
+    if (miss.length) return show(T("Mai completează: ", "Please complete: ") + esc(miss.join(", ")) + ".");
+    send.disabled = true; send.textContent = T("Se trimite…", "Sending…");
     try {
       const r = await fetch(cfg.fn("ticket"), {
         method: "POST", headers: { "Content-Type": "application/json", apikey: cfg.supabaseAnonKey },
@@ -170,20 +187,21 @@
       });
       const j = await r.json().catch(() => ({}));
       if (j.url) { location.href = j.url; return; }
-      if (r.ok && j.ok) return done("Ești pe listă!", "Intrarea la bar e confirmată. Ne vedem pe 31 decembrie la Până Mâine Bar.");
-      show(({ sold_out: "Nu mai sunt locuri pentru acest tip de bilet.", sales_closed: "Înscrierile pentru acest bilet s-au închis.",
-              payments_not_ready: "Plata online nu e încă activă. Revino în curând sau scrie-ne.",
-              captcha: "Verificarea anti-spam a eșuat. Încearcă din nou." })[j.error] || "Ceva n-a mers. Încearcă din nou.");
-    } catch { show("Nu ne-am putut conecta. Încearcă din nou."); }
+      if (r.ok && j.ok) return done(FREE);
+      show(({ sold_out: T("Nu mai sunt locuri pentru acest tip de bilet.", "This ticket type is sold out."),
+              sales_closed: T("Înscrierile pentru acest bilet s-au închis.", "Sign-ups for this ticket are closed."),
+              payments_not_ready: T("Plata online nu e încă activă. Revino în curând sau scrie-ne.", "Online payment isn't active yet. Check back soon or write to us."),
+              captcha: T("Verificarea anti-spam a eșuat. Încearcă din nou.", "The anti-spam check failed. Please try again.") })[j.error] || T("Ceva n-a mers. Încearcă din nou.", "Something went wrong. Please try again."));
+    } catch { show(T("Nu ne-am putut conecta. Încearcă din nou.", "We couldn't connect. Please try again.")); }
     window.hcaptcha?.reset();
-    send.disabled = false; send.textContent = label;
+    send.disabled = false; update();
   });
 
   if (!captchaOn) $("captcha").hidden = true;
   else {
     window.hcOnload = () => window.hcaptcha.render("captcha", { sitekey: cfg.hcaptchaSiteKey, theme: "dark" });
     const sc = document.createElement("script");
-    sc.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=hcOnload&hl=ro"; sc.async = true;
+    sc.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=hcOnload&hl=" + window.I18N.lang; sc.async = true;
     document.head.appendChild(sc);
   }
 }
