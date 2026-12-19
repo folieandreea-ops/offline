@@ -7,6 +7,7 @@ a{color:var(--pink2)}a:hover{color:#fff}
 .logo{font-weight:800;font-size:20px;letter-spacing:-.02em;color:#fff;text-decoration:none}.logo b{color:var(--pink)}
 .top nav{display:flex;gap:16px;flex-wrap:wrap}.top nav a{color:var(--muted);text-decoration:none;font-size:14px}.top nav a:hover{color:#fff}
 main{max-width:640px;margin:0 auto;padding:28px 20px 80px}
+.site-nav ~ main{padding-top:110px}
 main.wide{max-width:1240px}
 h1{font-size:clamp(30px,5vw,44px);line-height:1.08;letter-spacing:-.02em;margin:8px 0 10px}
 h1 span{color:var(--pink)}
