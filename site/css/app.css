@@ -41,3 +41,17 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 table{width:100%;border-collapse:collapse}th,td{padding:11px 10px;text-align:left;border-bottom:1px solid #1f1f1f;font-size:14px;vertical-align:top}th{color:#8a8a8a;font-weight:500}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Application form: stepped card */
+main.apply{max-width:760px}
+.apply-head{text-align:center;margin-bottom:26px}.apply-head .lead{max-width:600px;margin:0 auto}
+.apply-card{padding:clamp(20px,4vw,36px);border-radius:22px;background:linear-gradient(180deg,#121212,#0b0b0b);box-shadow:0 20px 60px rgba(255,42,133,.08)}
+.apply-card h2{margin-top:6px}
+.progress{display:flex;gap:6px;margin-bottom:10px}.progress i{flex:1;height:4px;border-radius:4px;background:#262626}.progress i.on{background:var(--pink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.sep{border-top:1px solid #1f1f1f;padding-top:18px;margin-top:18px}
+.nav-btns{display:flex;gap:10px;margin-top:24px}.nav-btns #send{flex:1}
+.stars{display:flex;gap:6px;flex-direction:row-reverse;justify-content:flex-end}
+.star{cursor:pointer;font-size:38px;line-height:1;color:#333;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.star input{position:absolute;opacity:0;width:1px;height:1px}
+.star:focus-within{outline:2px solid var(--pink);outline-offset:2px;border-radius:8px}
+.star:has(input:checked),.star:has(input:checked)~.star,.star:hover,.star:hover~.star{color:var(--pink)}

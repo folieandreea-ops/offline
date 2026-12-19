@@ -15,3 +15,6 @@ verify_jwt = true
 
 [functions.book]
 verify_jwt = true
+
+[functions.feedback]
+verify_jwt = false

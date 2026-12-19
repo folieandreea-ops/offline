@@ -14,7 +14,7 @@
 <body>
 <header class="top">
   <a class="logo" href="../index.html">Offline<b>.</b> <span style="font-weight:500;color:#8a8a8a;font-size:15px">admin</span></a>
-  <nav id="tabs" hidden><a href="#" data-tab="apps">Aplicații</a><a href="#" data-tab="events">Evenimente</a><a href="#" id="logout">Ieși</a></nav>
+  <nav id="tabs" hidden><a href="#" data-tab="apps">Aplicații</a><a href="#" data-tab="events">Evenimente</a><a href="#" data-tab="fb">Feedback</a><a href="#" id="logout">Ieși</a></nav>
 </header>
 <main class="wide">
   <div id="flash" role="status" aria-live="polite"></div>
@@ -64,6 +64,13 @@
       </form>
     </div>
   </section>
+  <section id="fb" hidden>
+    <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;margin-bottom:22px">
+      <div><h1 id="fbAvg" style="font-size:64px;color:var(--pink);margin:0">–</h1><p class="lead" id="fbSub" style="margin:0"></p></div>
+      <button class="btn ghost sm" id="csvFb" type="button">Export CSV</button>
+    </div>
+    <div id="fbList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px"></div>
+  </section>
 </main>
 
 <script>
@@ -100,7 +107,7 @@
     $("appsTitle").textContent = $("stFilter").value === "pending" ? `${data.length} aplicații de analizat` : "Aplicații";
     $("appsBody").innerHTML = data.map((m, i) => `<tr>
       <td><button class="btn ghost sm" data-open="${i}" style="border:0;padding:0;min-height:0;font-weight:600">${esc(m.full_name)}</button><div class="small">${esc(m.email)}</div></td>
-      <td>${G[m.gender]}</td><td>${esc(m.age_band)}</td><td class="small">${date(m.created_at)}</td>
+      <td>${G[m.gender]}</td><td>${esc(m.age_band)}</td><td class="small">${date(m.legacy_submitted_at || m.created_at)}${m.source === "legacy_msforms" ? "<br>istoric MS Forms" : ""}</td>
       <td><span class="pill ${m.status === "approved" ? "on" : ""}">${ST[m.status]}</span></td>
       <td style="white-space:nowrap">${m.status === "pending" ? `<button class="btn sm" data-ok="${i}">Aprobă</button> <button class="btn ghost sm" data-no="${i}">Respinge</button>` : ""}</td></tr>`).join("")
       || `<tr><td colspan="6" class="small">Nimic aici.</td></tr>`;
@@ -194,11 +201,30 @@
     flash("ok", "Eveniment salvat."); e.target.reset(); loadEvents();
   });
 
+  // ---- Feedback
+  let fbRows = [];
+  const FBL = { no_screens: "Fără ecrane", atmosphere: "Atmosferă", change: "Ar schimba", venue: "Locație / organizare", clicked_with: "A rezonat cu", one_word: "Într-un cuvânt" };
+  async function loadFb() {
+    const { data, error } = await sb.from("feedback").select("*").order("created_at", { ascending: false });
+    if (error) return flash("err", error.message);
+    fbRows = data;
+    const avg = data.length ? data.reduce((s, r) => s + r.rating, 0) / data.length : 0;
+    $("fbAvg").textContent = data.length ? avg.toLocaleString("ro-RO", { maximumFractionDigits: 1 }) : "–";
+    $("fbSub").textContent = `nota medie din ${data.length} răspunsuri · ${data.filter((r) => r.wants_intro_with).length} vor să fie puși în legătură`;
+    $("fbList").innerHTML = data.map((r) => `<div class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px"><span style="color:var(--pink2)">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>
+      <span class="small">${esc(r.event_label || "")} · ${date(r.created_at)}${r.source === "legacy_msforms" ? " · istoric" : ""}</span></div>
+      ${Object.entries(FBL).filter(([k]) => r.answers?.[k]).map(([k, l]) => `<div style="margin-top:8px"><div class="small">${l}</div><div style="font-size:14px">${esc(r.answers[k])}</div></div>`).join("")}
+    </div>`).join("") || `<p class="small">Niciun răspuns încă.</p>`;
+  }
+  $("csvFb").addEventListener("click", () => download("feedback.csv",
+    [["data","eveniment","nota",...Object.values(FBL),"sursa"], ...fbRows.map((r) => [r.created_at, r.event_label, r.rating, ...Object.keys(FBL).map((k) => r.answers?.[k]), r.source])]));
+
   // ---- Shell
   function show(t) {
-    tab = t; $("apps").hidden = t !== "apps"; $("events").hidden = t !== "events";
+    tab = t; $("apps").hidden = t !== "apps"; $("events").hidden = t !== "events"; $("fb").hidden = t !== "fb";
     document.querySelectorAll("#tabs a[data-tab]").forEach((a) => a.style.color = a.dataset.tab === t ? "#fff" : "");
-    t === "apps" ? loadApps() : loadEvents();
+    ({ apps: loadApps, events: loadEvents, fb: loadFb })[t]();
   }
   $("tabs").addEventListener("click", async (e) => {
     const a = e.target.closest("a"); if (!a) return; e.preventDefault();
@@ -210,12 +236,12 @@
 
   async function boot(session) {
     $("login").hidden = !!session; $("tabs").hidden = !session;
-    if (!session) { $("apps").hidden = $("events").hidden = true; return; }
+    if (!session) { $("apps").hidden = $("events").hidden = $("fb").hidden = true; return; }
     // The real gate is RLS (is_admin() in the database); this only picks what to show.
     const { data: ok } = await sb.rpc("is_admin");
     if (!ok) {
       flash("err", `${session.user.email} nu are acces de admin.`);
-      $("tabs").hidden = true; $("apps").hidden = $("events").hidden = true;
+      $("tabs").hidden = true; $("apps").hidden = $("events").hidden = $("fb").hidden = true;
       await sb.auth.signOut({ scope: "local" });
       $("login").hidden = false;
       return;

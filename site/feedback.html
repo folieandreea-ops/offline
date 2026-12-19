@@ -1,123 +1,18 @@
 <!DOCTYPE html>
-<html lang="ro" id="html-root">
+<html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feedback | Offline Speed Dating București</title>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            background-color: #000000;
-            color: #ffffff;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            margin: 0;
-            position: relative;
-            overflow-x: hidden;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-
-        .spark {
-            background: linear-gradient(135deg, #ff2a85 0%, #ff75bc 50%, #441128 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Secțiunea principală cu formularul */
-        .form-section {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 140px 20px 80px 20px;
-            flex: 1;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .form-header {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-        .form-header h1 {
-            font-size: 2.3rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-        .form-header p {
-            color: #a0a0a0;
-            font-size: 1.05rem;
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        /* Containerul pentru Microsoft Forms Iframe */
-        .form-embed-container {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 20px;
-            box-sizing: border-box;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-        }
-
-        .form-embed-container iframe {
-            width: 100%;
-            height: 750px;
-            border: none;
-            border-radius: 12px;
-            background: transparent;
-        }
-
-        /* Subsol */
-        .footer-section {
-            text-align: center;
-            padding: 60px 20px 40px 20px;
-            width: 100%;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            box-sizing: border-box;
-            margin-top: auto;
-        }
-        .terms-link {
-            color: #a0a0a0;
-            font-size: 0.85rem;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        .terms-link:hover {
-            color: #ffffff;
-        }
-
-        /* Mobil */
-        @media (max-width: 768px) {
-            .form-section {
-                padding: 100px 15px 60px 15px;
-            }
-            .form-header h1 {
-                font-size: 1.8rem;
-            }
-            .form-embed-container {
-                padding: 10px;
-            }
-            .form-embed-container iframe {
-                height: 700px;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap">
-    <link rel="stylesheet" href="css/nav.css">
-    <script src="js/nav.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback | Offline București</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/nav.css">
+<script src="js/nav.js" defer></script>
+<script src="js/config.js"></script>
 </head>
 <body>
-
-    <!-- Meniul comun (css/nav.css, js/nav.js) -->
+<!-- Meniul comun (css/nav.css, js/nav.js) -->
     <header class="site-nav" id="siteNav">
         <a href="index.html" class="site-nav__logo" aria-label="Offline">Offline<span>.</span></a>
         <button type="button" class="site-nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Deschide meniul"><span></span><span></span><span></span></button>
@@ -130,72 +25,98 @@
             <a href="feedback.html" data-ro="Feedback" data-en="Feedback">Feedback</a>
             <a href="nye.html" class="site-nav__nye" data-until="2027-01-01T00:00:00+02:00" data-ro="Revelion" data-en="New Year's Eve">Revelion</a>
             <button type="button" class="site-nav__lang" id="langToggle">EN</button>
-            <a href="inscriere.html" class="site-nav__cta" data-ro="Înscrie-te" data-en="Sign up">Înscrie-te</a>
+            <a href="aplica.html" class="site-nav__cta" data-ro="Înscrie-te" data-en="Sign up">Înscrie-te</a>
         </nav>
     </header>
+<main class="apply">
+  <div class="apply-head">
+    <h1>Cum a fost seara <span>Offline</span>?</h1>
+    <p class="lead">Două minute ne ajută să facem următoarea ediție și mai bună. Răspunsurile sunt anonime, dacă nu scrii tu altceva.</p>
+  </div>
 
-    <!-- Conținut Principal Feedback -->
-    <div class="form-section">
-        <div class="form-header">
-            <h1 id="pageTitle">Spune-ne părerea ta <span class="spark">Offline</span></h1>
-            <p id="pageSubtitle">Sperăm că te-ai simțit bine aseară! Ajută-ne să îmbunătățim următoarele ediții completând acest scurt chestionar.</p>
-        </div>
+  <form id="f" class="card apply-card" novalidate>
+    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
 
-        <div class="form-embed-container">
-            <!-- Formularul Microsoft Forms de Feedback integrat -->
-            <iframe id="msFormIframe" width="640px" height="480px" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=AiefPKzJ7U2oUu-Q1GBqMHqJY3HI4TBInGKIVG25u_VURjNDSVpXVlYxVUxER01ZVzEwREJMMlBHTC4u&embed=true" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; max-height:100vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen></iframe>
-        </div>
-    </div>
+    <fieldset><label class="lbl" for="event_label">La ce eveniment ai fost?</label><input id="event_label" type="text" placeholder="ex. Speed dating, 13 decembrie"></fieldset>
 
-    <!-- Subsol -->
-    <div class="footer-section">
-        <a href="terms.html" class="terms-link" id="termsText">Termeni și Condiții</a>
-    </div>
+    <fieldset><legend class="req">Cum ai descrie experiența ta?</legend>
+      <div class="stars" id="stars" role="radiogroup" aria-label="Notă de la 1 la 5"></div></fieldset>
 
-    <!-- Script pentru comutarea limbii (RO / EN) -->
-    <script>
-        let currentLang = 'ro';
+    <fieldset><legend class="req">Ți s-a părut utilă politica „fără ecrane”?</legend><div class="chips col" id="no_screens"></div></fieldset>
+    <fieldset><legend class="req">Cum ți s-a părut echilibrul și atmosfera?</legend><div class="chips col" id="atmosphere"></div></fieldset>
+    <fieldset><label class="lbl" for="clicked_with">Ai rezonat cu cineva și ți-ar plăcea să reiei legătura?</label>
+      <textarea id="clicked_with" placeholder="Numele persoanei. Dacă e reciproc, vă punem noi în legătură."></textarea></fieldset>
+    <fieldset><label class="lbl" for="venue">Cum ți s-au părut locația și organizarea? Ai sugestii?</label><textarea id="venue"></textarea></fieldset>
+    <fieldset><legend class="req">Ce ai vrea să vezi diferit la edițiile următoare?</legend><div class="chips col" id="change"></div></fieldset>
+    <fieldset><label class="lbl" for="one_word">Un cuvânt sau o frază despre seară</label><input id="one_word" type="text"></fieldset>
 
-        const formLinks = {
-            ro: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=AiefPKzJ7U2oUu-Q1GBqMHqJY3HI4TBInGKIVG25u_VURjNDSVpXVlYxVUxER01ZVzEwREJMMlBHTC4u&embed=true",
-            en: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=AiefPKzJ7U2oUu-Q1GBqMHqJY3HI4TBInGKIVG25u_VURjNDSVpXVlYxVUxER01ZVzEwREJMMlBHTC4u&embed=true" /* Poți înlocui cu linkul formularului în engleză dacă ai creat unul separat */
-        };
+    <div id="captcha" style="margin:8px 0 0"></div>
+    <div id="out" role="status" aria-live="polite"></div>
+    <div class="nav-btns"><button class="btn" id="send" type="submit">Trimite feedback</button></div>
+  </form>
 
-        const texts = {
-            ro: {
-                langBtn: "EN",
-                navHome: "Acasă",
-                navCalendar: "Calendar",
-                navRegister: "Înscriere",
-                navFaq: "FAQ",
-                pageTitle: 'Spune-ne părerea ta <span class="spark">Offline</span>',
-                pageSubtitle: "Sperăm că te-ai simțit bine aseară! Ajută-ne să îmbunătățim următoarele ediții completând acest scurt chestionar.",
-                terms: "Termeni și Condiții"
-            },
-            en: {
-                langBtn: "RO",
-                navHome: "Home",
-                navCalendar: "Calendar",
-                navRegister: "Register",
-                navFaq: "FAQ",
-                pageTitle: 'Share your <span class="spark">Offline</span> feedback',
-                pageSubtitle: "We hope you had a great time last night! Help us improve future editions by completing this quick survey.",
-                terms: "Terms & Conditions"
-            }
-        };
+  <div id="done" hidden class="card apply-card" style="text-align:center;padding:48px 22px">
+    <h2 style="margin:0 0 8px">Mulțumim!</h2>
+    <p class="lead" style="margin:0 auto;max-width:420px">Citim fiecare răspuns. Ne vedem la următoarea seară Offline.</p>
+    <p style="margin-top:20px"><a class="btn ghost" href="calendar.html">Vezi calendarul</a></p>
+  </div>
+</main>
 
-        function switchLanguage() {
-            currentLang = currentLang === 'ro' ? 'en' : 'ro';
-            const t = texts[currentLang];
+<script>
+{
+  const O = {
+    no_screens: ["Da, absolut! M-a ajutat să fiu 100% prezent(ă).", "A fost interesant, deși mi-a luat puțin timp să mă obișnuiesc.", "Nu am simțit o diferență majoră."],
+    atmosphere: ["Foarte relaxantă și naturală", "Dinamică, dar uneori puțin agitată", "Rigidă la început, dar s-a dezghețat pe parcurs"],
+    change: ["Mai mult timp pentru socializare liberă după activități", "Ediții tematice (ex: board games, wine tasting, artă)", "Locații diferite în București"],
+  };
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  for (const [k, list] of Object.entries(O))
+    $(k).innerHTML = list.map((o) => `<label class="ch"><input type="radio" name="${k}" value="${esc(o)}">${esc(o)}</label>`).join("");
+  $("stars").innerHTML = [5,4,3,2,1].map((n) => `<label class="star"><input type="radio" name="rating" value="${n}" aria-label="${n} din 5"><span aria-hidden="true">★</span></label>`).join("");
 
-            document.getElementById('langToggle').innerHTML = t.langBtn;
-            document.getElementById('pageTitle').innerHTML = t.pageTitle;
-            document.getElementById('pageSubtitle').innerHTML = t.pageSubtitle;
-            document.getElementById('termsText').innerHTML = t.terms;
-            document.getElementById('html-root').setAttribute('lang', currentLang);
+  const f = $("f"), out = $("out"), send = $("send");
+  const val = (n) => f.querySelector(`[name="${n}"]:checked`)?.value ?? "";
+  const show = (t) => { out.innerHTML = `<div class="msg err">${esc(t)}</div>`; };
+  const captchaOn = window.OFFLINE.hcaptchaSiteKey.indexOf("REPLACE") !== 0;
 
-            document.getElementById('msFormIframe').src = formLinks[currentLang];
-        }
-    </script>
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const miss = [];
+    if (!val("rating")) miss.push("nota");
+    if (!val("no_screens")) miss.push("politica fără ecrane");
+    if (!val("atmosphere")) miss.push("atmosfera");
+    if (!val("change")) miss.push("ce ai schimba");
+    if (captchaOn && !(window.hcaptcha?.getResponse() ?? "")) miss.push("verificarea anti-spam");
+    if (miss.length) return show("Mai completează: " + miss.join(", ") + ".");
+    send.disabled = true; send.textContent = "Se trimite…";
+    try {
+      const r = await fetch(window.OFFLINE.fn("feedback"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: window.OFFLINE.supabaseAnonKey },
+        body: JSON.stringify({
+          website: f.website.value, captcha: window.hcaptcha?.getResponse() ?? "",
+          rating: Number(val("rating")), event_label: $("event_label").value.trim(),
+          no_screens: val("no_screens"), atmosphere: val("atmosphere"), change: val("change"),
+          clicked_with: $("clicked_with").value.trim(), venue: $("venue").value.trim(), one_word: $("one_word").value.trim(),
+        }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) { f.hidden = true; $("done").hidden = false; scrollTo(0, 0); return; }
+      show(j.error === "captcha" ? "Verificarea anti-spam a eșuat. Încearcă din nou." : "Ceva n-a mers. Încearcă din nou.");
+    } catch { show("Nu ne-am putut conecta. Încearcă din nou."); }
+    window.hcaptcha?.reset();
+    send.disabled = false; send.textContent = "Trimite feedback";
+  });
+
+  if (!captchaOn) $("captcha").hidden = true;
+  else {
+    window.hcOnload = () => window.hcaptcha.render("captcha", { sitekey: window.OFFLINE.hcaptchaSiteKey, theme: "dark" });
+    const s = document.createElement("script");
+    s.src = "https://js.hcaptcha.com/1/api.js?render=explicit&onload=hcOnload&hl=ro"; s.async = true;
+    document.head.appendChild(s);
+  }
+}
+</script>
 </body>
 </html>
