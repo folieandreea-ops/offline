@@ -20,45 +20,6 @@
             flex-direction: column;
         }
 
-        /* Meniul din dreapta sus */
-        .nav-right {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            gap: 20px;
-            align-items: center;
-            z-index: 100;
-            background: rgba(0, 0, 0, 0.85);
-            padding: 8px 18px;
-            backdrop-filter: blur(5px);
-            border-radius: 30px;
-        }
-        .nav-link {
-            color: #a0a0a0;
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: color 0.3s ease;
-            white-space: nowrap;
-        }
-        .nav-link:hover {
-            color: #ffffff;
-        }
-        .lang-btn {
-            background: transparent;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 4px 10px;
-            border-radius: 30px;
-            font-size: 0.8rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-        .lang-btn:hover {
-            background-color: #ffffff;
-            color: #000000;
-            border-color: #ffffff;
-        }
 
         .spark {
             background: linear-gradient(135deg, #ff2a85 0%, #ff75bc 50%, #441128 100%);
@@ -148,30 +109,30 @@
             .form-embed-container iframe {
                 height: 700px;
             }
-            .nav-right {
-                top: 15px;
-                right: 15px;
-                padding: 6px 12px;
-                gap: 12px;
-                overflow-x: auto;
-                max-width: 90vw;
-            }
-            .nav-link {
-                font-size: 0.75rem;
-            }
         }
     </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap">
+    <link rel="stylesheet" href="css/nav.css">
+    <script src="js/nav.js" defer></script>
 </head>
 <body>
 
-    <!-- Meniul din dreapta sus -->
-    <div class="nav-right">
-        <button class="lang-btn" id="langToggle" onclick="switchLanguage()">EN</button>
-        <a href="index.html" class="nav-link" id="navHome">Acasă</a>
-        <a href="calendar.html" class="nav-link" id="navCalendar">Calendar</a>
-        <a href="inscriere.html" class="nav-link" id="navRegister">Înscriere</a>
-        <a href="faq.html" class="nav-link" id="navFaq">FAQ</a>
-    </div>
+    <!-- Meniul comun (css/nav.css, js/nav.js) -->
+    <header class="site-nav" id="siteNav">
+        <a href="index.html" class="site-nav__logo" aria-label="Offline">Offline<span>.</span></a>
+        <button type="button" class="site-nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Deschide meniul"><span></span><span></span><span></span></button>
+        <nav class="site-nav__menu" id="navMenu" aria-label="Meniu principal">
+            <a href="index.html" data-ro="Acasă" data-en="Home">Acasă</a>
+            <a href="index.html#cine-suntem" data-ro="Despre noi" data-en="About us">Despre noi</a>
+            <a href="calendar.html" data-ro="Calendar" data-en="Calendar">Calendar</a>
+            <a href="galerie.html" data-ro="Galerie" data-en="Gallery">Galerie</a>
+            <a href="faq.html" data-ro="FAQ" data-en="FAQ">FAQ</a>
+            <a href="feedback.html" data-ro="Feedback" data-en="Feedback">Feedback</a>
+            <a href="nye.html" class="site-nav__nye" data-until="2027-01-01T00:00:00+02:00" data-ro="Revelion" data-en="New Year's Eve">Revelion</a>
+            <button type="button" class="site-nav__lang" id="langToggle">EN</button>
+            <a href="inscriere.html" class="site-nav__cta" data-ro="Înscrie-te" data-en="Sign up">Înscrie-te</a>
+        </nav>
+    </header>
 
     <!-- Conținut Principal Feedback -->
     <div class="form-section">
@@ -228,10 +189,6 @@
             const t = texts[currentLang];
 
             document.getElementById('langToggle').innerHTML = t.langBtn;
-            document.getElementById('navHome').innerHTML = t.navHome;
-            document.getElementById('navCalendar').innerHTML = t.navCalendar;
-            document.getElementById('navRegister').innerHTML = t.navRegister;
-            document.getElementById('navFaq').innerHTML = t.navFaq;
             document.getElementById('pageTitle').innerHTML = t.pageTitle;
             document.getElementById('pageSubtitle').innerHTML = t.pageSubtitle;
             document.getElementById('termsText').innerHTML = t.terms;

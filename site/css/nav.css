@@ -1,0 +1,177 @@
+/* Meniul comun Offline (stil: negru + roz) */
+html { scroll-padding-top: 80px; }
+
+.site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: 64px;
+    box-sizing: border-box;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: rgba(0, 0, 0, 0.88);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #1c1c1c;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.site-nav a,
+.site-nav button { font-family: inherit; }
+.site-nav a:focus-visible,
+.site-nav button:focus-visible {
+    outline: 2px solid #ff2a85;
+    outline-offset: 3px;
+}
+
+.site-nav__logo {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+.site-nav__logo span { color: #ff2a85; }
+
+.site-nav__menu {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+.site-nav__menu a {
+    position: relative;
+    color: #a0a0a0;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 6px 0;
+    transition: color 0.2s ease;
+}
+.site-nav__menu a:hover { color: #ffffff; }
+.site-nav__menu a[aria-current="page"] { color: #ffffff; }
+.site-nav__menu a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 2px;
+    background: #ff2a85;
+}
+.site-nav__menu a.site-nav__nye { color: #ff75bc; }
+.site-nav__menu a.site-nav__nye:hover { color: #ffffff; }
+
+.site-nav__lang {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #2c2c2c;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.site-nav__lang:hover { border-color: #ff2a85; background: #2a0b19; }
+
+.site-nav__menu a.site-nav__cta {
+    background: #ff2a85;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+}
+.site-nav__menu a.site-nav__cta:hover { background: #ff4f9b; }
+.site-nav__menu a.site-nav__cta[aria-current="page"]::after { display: none; }
+
+/* Buton hamburger (doar pe mobil) */
+.site-nav__toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+}
+.site-nav__toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: #ffffff;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.site-nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.site-nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.site-nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 960px) {
+    .site-nav { padding: 0 20px; }
+    .site-nav__toggle { display: flex; }
+    .site-nav__menu {
+        display: none;
+        /* absolute: backdrop-filter face din header containerul elementelor fixed */
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        height: calc(100vh - 64px);
+        height: calc(100dvh - 64px);
+        box-sizing: border-box;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px 32px;
+        background: #000000;
+        overflow-y: auto;
+    }
+    .site-nav.is-open .site-nav__menu { display: flex; }
+    .site-nav__menu a {
+        font-size: 1.15rem;
+        padding: 16px 4px;
+        border-bottom: 1px solid #1c1c1c;
+    }
+    .site-nav__menu a[aria-current="page"]::after {
+        left: auto;
+        right: 4px;
+        top: 50%;
+        bottom: auto;
+        width: 8px;
+        height: 8px;
+        margin-top: -4px;
+        border-radius: 50%;
+    }
+    .site-nav__lang {
+        align-self: flex-start;
+        margin-top: 20px;
+        min-height: 44px;
+        padding: 8px 18px;
+        font-size: 0.95rem;
+    }
+    .site-nav__menu a.site-nav__cta {
+        margin-top: 16px;
+        text-align: center;
+        border-bottom: 0;
+        padding: 14px 18px;
+    }
+    html.nav-open, html.nav-open body { overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-nav *, .site-nav { transition: none !important; }
+}
