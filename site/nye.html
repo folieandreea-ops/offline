@@ -1,1 +1,78 @@
-<iframe width="640px" height="480px" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=AiefPKzJ7U2oUu-Q1GBqMHqJY3HI4TBInGKIVG25u_VURFYyU1MxQTZHOE9CWk5KMks4NlNYNTVIVy4u&embed=true" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; max-height:100vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen> </iframe>
+<!DOCTYPE html>
+<html lang="ro" id="html-root">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revelion | Offline</title>
+    <style>
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+        }
+        .nye-container {
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+            text-align: center;
+        }
+        .nye-container h1 {
+            font-size: 2.4rem;
+            margin: 0 0 24px;
+        }
+        .nye-container h1 span { color: #ff2a85; }
+        .form-frame {
+            width: 100%;
+            height: 80vh;
+            min-height: 640px;
+            border: none;
+            border-radius: 16px;
+            background: #ffffff;
+        }
+        .footer-section {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-section a { color: #a0a0a0; text-decoration: none; font-size: 0.85rem; }
+        .footer-section a:hover { color: #ffffff; }
+        @media (max-width: 768px) {
+            .nye-container { padding-top: 88px; }
+            .nye-container h1 { font-size: 1.9rem; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap">
+    <link rel="stylesheet" href="css/nav.css">
+    <script src="js/nav.js" defer></script>
+</head>
+<body>
+
+    <!-- Meniul comun (css/nav.css, js/nav.js) -->
+    <header class="site-nav" id="siteNav">
+        <a href="index.html" class="site-nav__logo" aria-label="Offline">Offline<span>.</span></a>
+        <button type="button" class="site-nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Deschide meniul"><span></span><span></span><span></span></button>
+        <nav class="site-nav__menu" id="navMenu" aria-label="Meniu principal">
+            <a href="index.html" data-ro="Acasă" data-en="Home">Acasă</a>
+            <a href="index.html#cine-suntem" data-ro="Despre noi" data-en="About us">Despre noi</a>
+            <a href="calendar.html" data-ro="Calendar" data-en="Calendar">Calendar</a>
+            <a href="galerie.html" data-ro="Galerie" data-en="Gallery">Galerie</a>
+            <a href="faq.html" data-ro="FAQ" data-en="FAQ">FAQ</a>
+            <a href="feedback.html" data-ro="Feedback" data-en="Feedback">Feedback</a>
+            <a href="nye.html" class="site-nav__nye" data-until="2027-01-01T00:00:00+02:00" data-ro="Revelion" data-en="New Year's Eve">Revelion</a>
+            <button type="button" class="site-nav__lang" id="langToggle">EN</button>
+            <a href="inscriere.html" class="site-nav__cta" data-ro="Înscrie-te" data-en="Sign up">Înscrie-te</a>
+        </nav>
+    </header>
+
+    <main class="nye-container">
+        <h1 data-ro="Înscriere Revelion" data-en="New Year's Eve sign-up">Înscriere Revelion</h1>
+        <iframe class="form-frame" title="Formular Revelion" src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=AiefPKzJ7U2oUu-Q1GBqMHqJY3HI4TBInGKIVG25u_VURFYyU1MxQTZHOE9CWk5KMks4NlNYNTVIVy4u&embed=true" allowfullscreen></iframe>
+    </main>
+
+    <div class="footer-section">
+        <a href="terms.html" data-ro="Termeni și Condiții" data-en="Terms and Conditions">Termeni și Condiții</a>
+    </div>
+
+</body>
+</html>
